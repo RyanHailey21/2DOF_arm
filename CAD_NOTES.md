@@ -24,6 +24,23 @@ The separate proximal carrier bolts to the upper beam through two M3 holes. The 
 
 Putting both motors on the stationary base would remove all elbow-motor weight from the moving arm, but requires a coaxial shoulder transfer stage and coordinated drive kinematics. The current design keeps a straightforward independently driven elbow with fewer shafts and bearings.
 
+## Planned joint feedback: AS5600 modules
+
+Selected hardware: Teyleten Robot AS5600 five-pack, ASIN **B0FQNXHPCF** ([product listing](https://www.amazon.com/dp/B0FQNXHPCF)). The supplied product image gives a **23 x 23 mm** board outline. Mounting-hole pitch, board thickness, chip-center offset, connector height, magnet inclusion, and magnet dimensions remain unverified. The product listing could not be retrieved during the initial check; dimensions from a different seller's board must not be treated as dimensions of this module.
+
+Intended arrangement:
+
+- Shoulder sensor board fixed to the base; its coaxial magnet rotates with the upper arm.
+- Elbow sensor board fixed to the upper arm; its coaxial magnet rotates with the forearm. This measures the elbow angle relative to the upper arm.
+- Measure the joint output, after the belt reduction, so feedback reflects actual link position.
+- Use removable printed board carriers with lateral centering and axial gap adjustment, connector access and wire strain relief. Board attachment must accommodate unverified hole spacing; do not release fixed-hole mounts from the image alone.
+- The current M5 pivot shafts belong to the stationary supporting components. Gluing a magnet to these stationary shafts will not produce joint feedback. The next mechanical revision must provide a positively coupled rotating magnet carrier or a rotating shaft locked to the moving hub, with an unobstructed coaxial sensor position.
+- A magnet-pocket insert can be finalized after confirming the actual magnet dimensions. Do not assume an ordinary axially magnetized disc is suitable.
+
+The [ams OSRAM AS5600 datasheet](https://www.mouser.com/datasheet/3/5912/1/AS5600_DS000365_5_00.pdf) specifies a diametrically magnetized on-axis magnet. Its typical magnet-to-package air gap is 0.5-3 mm, dependent on the magnet, and should be tuned using the magnetic-status/AGC readings. For a 6 mm reference magnet it specifies at most 0.25 mm rotational-axis displacement from package center. Center the magnet on the chip, not an assumed board center.
+
+Both AS5600 devices use I2C address **0x36**. For independent readings, use separate controller I2C buses, an I2C multiplexer, or separate analog/PWM inputs. Verify the exact breakout's supply and pull-up wiring before connecting it to the controller. Encoder mounts and magnets are **not yet included in the current CAD or print exports**.
+
 ## FDM fabrication
 
 - Start with PETG or PLA+ for a bench prototype. Use 0.2 mm layers, at least 4 perimeters, and extra solid material around pivot and motor-mount holes. Do not interpret the nominal solid-volume model as an infill or strength analysis.
