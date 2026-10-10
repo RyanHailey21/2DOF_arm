@@ -1,0 +1,57 @@
+{
+  "static": {
+    "invalid_shapes": [],
+    "intersections": [],
+    "solid_objects": 29,
+    "single_solid_parts_valid": true,
+    "intentional_compounds": [
+      "ShoulderCouplers",
+      "ShoulderCouplingBolts",
+      "ElbowCouplingBolts"
+    ]
+  },
+  "motion": {
+    "sampled_poses": 25,
+    "shoulder_samples": [
+      0,
+      22.5,
+      45,
+      67.5,
+      90
+    ],
+    "elbow_samples": [
+      -90,
+      -45,
+      0,
+      45,
+      90
+    ],
+    "intersections": [],
+    "continuous_sweep_proven": false
+  },
+  "motor": {
+    "drawing_gearbox_mm": [
+      12,
+      10,
+      9
+    ],
+    "can_length_mm": 15,
+    "previous_radius_mm": 59.58550639388839,
+    "proximal_radius_mm": 30.879722131549155,
+    "motor_moment_reduction_percent": 48.17578300431051
+  },
+  "belts": {
+    "shoulder_length_mm": 160,
+    "elbow_length_mm": 228,
+    "shoulder_center_mm": 46.889224480370416,
+    "elbow_center_mm": 81.36155939361328,
+    "coplanar_offset_mm": 0,
+    "belt_side_clearance_mm": 0.5,
+    "boss_to_collar_gap_mm": 2
+  },
+  "stl": {
+    "count": 20,
+    "all_watertight": true,
+    "all_on_bed": true
+  }
+}

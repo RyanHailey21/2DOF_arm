@@ -1,0 +1,162 @@
+[
+  {
+    "file": "BaseStand.stl",
+    "source_feature": "BaseStand",
+    "triangles": 2396,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "UpperArm.stl",
+    "source_feature": "UpperArm",
+    "triangles": 3174,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "Forearm.stl",
+    "source_feature": "Forearm",
+    "triangles": 3032,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderSaddle.stl",
+    "source_feature": "ShoulderSaddle",
+    "triangles": 1080,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderCap.stl",
+    "source_feature": "ShoulderCap",
+    "triangles": 540,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderPinion.stl",
+    "source_feature": "ShoulderPinion",
+    "triangles": 3884,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowSaddle.stl",
+    "source_feature": "ElbowSaddle",
+    "triangles": 1080,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowCap.stl",
+    "source_feature": "ElbowCap",
+    "triangles": 540,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowPinion.stl",
+    "source_feature": "ElbowPinion",
+    "triangles": 3884,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderPulley.stl",
+    "source_feature": "ShoulderPulley",
+    "triangles": 9888,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowPulley.stl",
+    "source_feature": "ElbowPulley",
+    "triangles": 9888,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderLeftSpacer.stl",
+    "source_feature": "ShoulderLeftSpacer",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": true
+  },
+  {
+    "file": "ShoulderRightSpacer.stl",
+    "source_feature": "ShoulderRightSpacer",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowLeftSpacer.stl",
+    "source_feature": "ElbowLeftSpacer",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": true
+  },
+  {
+    "file": "ElbowRightSpacer.stl",
+    "source_feature": "ElbowRightSpacer",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderCouplers_1.stl",
+    "source_feature": "ShoulderCouplers",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderCouplers_2.stl",
+    "source_feature": "ShoulderCouplers",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderCouplers_3.stl",
+    "source_feature": "ShoulderCouplers",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderCouplers_4.stl",
+    "source_feature": "ShoulderCouplers",
+    "triangles": 504,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ProximalMotorBracket.stl",
+    "source_feature": "ProximalMotorBracket",
+    "triangles": 1040,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  }
+]

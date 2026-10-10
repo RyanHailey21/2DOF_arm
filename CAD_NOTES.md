@@ -1,0 +1,41 @@
+# FreeCAD model and printing notes
+
+Open `output/2DOF_Belt_Arm.FCStd` in FreeCAD 1.1. The finished assembly is also left open in the GUI. Run `BuildArm.FCMacro` before editing parameters in a new FreeCAD session; it loads the local Python geometry modules and reattaches parametric features. It preserves the existing model and its parameter edits. Without the macro, saved shapes can still be viewed and exported.
+
+`output/stl/` contains individual, bed-oriented printable solids, with a mesh manifest. Four shoulder coupling spacers are exported separately. These files preserve the nominal pulley tooth geometry and still require the fit-coupon check described below. `output/2DOF_Belt_Arm.step` is the complete posed assembly for CAD interchange. The STL files need regeneration after changing dimensions; `export_arm.export_print_parts(doc, project_folder)` regenerates them in FreeCAD.
+
+Select **Design parameters / pose (degrees)** to change ShoulderAngle or ElbowAngle. Geometry rebuilds on recompute. Pose values are degrees measured from +X toward +Z; elbow angle is relative to the upper arm. The native Assembly contains one grounded component and two revolute joints with populated circular-edge references. Use the parameter angles to pose this model; the belt reduction is geometric and is not a motor/differential simulation.
+
+## Dimensions and sources
+
+- Upper arm: 100 mm shoulder-to-elbow. Forearm: 90 mm elbow-to-tool-face. Shoulder axis: 65 mm above base.
+- Tool flange: 26 mm diameter, 18 mm PCD with four 3.4 mm M3 clearance holes, 6 mm center pilot hole.
+- Motor dimensions follow **page 2 of GA12-N20_Motor_Datasheet.pdf**, overriding the README: 12 x 10 x 9 mm gearbox, 15 mm long flattened motor can, 3 mm D-shaft with 10 mm exposed length from the 0.7 mm boss. Rounded can represented by a clipped 12 mm cylinder. Terminals and internal gears are omitted. The saddle uses a clamp, avoiding dependence on inconsistent front-hole orientation across drawings.
+- Pivot hardware: nominal M5 shafts, 5.5 mm clearance bores. This is a simple low-speed plain-bore prototype; rolling bearings and calibrated backlash are not modeled.
+- Both drives retain 16T/48T, 3:1 GT2 reduction. Shoulder belt: 160 mm pitch length, centers 46.889 mm. Elbow belt: 228 mm pitch length, centers 81.362 mm. Slots allow +/-4 mm motion along X; elbow radial center-distance travel differs slightly because the belt is inclined.
+- Pulley mounting PCD: 20 mm (design choice because README did not specify it). Four M3 pass holes couple each driven pulley to its link.
+- Pulley tooth channel: 7 mm for a 6 mm belt, giving 0.5 mm axial clearance on each side. Flanged pulleys are 9 mm thick. Shaft collars have 2 mm clearance to the motor boss; exposed shaft engagement is partial across the tooth channel and full through the collar.
+
+## Proximal elbow motor
+
+The elbow motor was moved from approximately (52.6, -28) to (21.67, -22) mm in the upper-arm XZ frame. Its radial distance from the shoulder decreases from 59.59 to 30.88 mm. This reduces the **motor's** worst-case shoulder gravity moment by about 48%; it is not a 48% reduction of total arm torque. The longer belt trades some compliance for lower moving mass moment.
+
+The separate proximal carrier bolts to the upper beam through two M3 holes. The removable saddle clamps the motor can outboard of the stationary shoulder tower. Tension slots and a removable cap permit installation without rebuilding the arm. The former distal hanging shelf is removed. The carrier and clamp are separate printable parts.
+
+Putting both motors on the stationary base would remove all elbow-motor weight from the moving arm, but requires a coaxial shoulder transfer stage and coordinated drive kinematics. The current design keeps a straightforward independently driven elbow with fewer shafts and bearings.
+
+## FDM fabrication
+
+- Start with PETG or PLA+ for a bench prototype. Use 0.2 mm layers, at least 4 perimeters, and extra solid material around pivot and motor-mount holes. Do not interpret the nominal solid-volume model as an infill or strength analysis.
+- Print the upper arm on its broad side. The far clevis cheek and transverse brace need localized supports. Print the carrier separately on its docking plate with localized support beneath the shelf. Base prints foot-down; forearm prints on a broad side with support under the flange; pulleys print flat on a flange. Clamp caps and saddle floors print flat.
+- Ream/drill M3 pass holes to fit your printer and hardware. Use two M3 through bolts with washers and locking nuts to attach the carrier, two M3 clamp screws per motor, and two M3 bolts per tension carriage. Exact screw lengths depend on the chosen washers/nuts; check the CAD stacks before ordering.
+- Clamp screw holes have at least 2 mm of side-wall material. Carriage bolts use a separate row so their holes do not merge with the clamp screw holes. Use 0.5 mm shim washers at the carrier docking gap.
+- The pulleys contain nominal rounded GT2 grooves, not a certified Gates tooth profile. Print a small fit coupon and verify meshing with the actual belt before printing the complete mechanism. M3 grub-screw pilot holes are 2.5 mm; tap them or substitute purchased 16T pinions. Smooth belt envelopes omit belt teeth.
+- M5 shafts and M3 pulley fasteners are simplified cylinders; heads, threads, retention nuts, motor wires, and motor-control electronics are not modeled. The four shoulder pulley stand-offs are separate solids within one feature.
+- The left pivot washers are thin, 0.5 mm; purchased washers are preferable to printing these. Shaft retention and pulley coupling require real hardware during assembly.
+
+## Verification and limits
+
+`output/verification.json` records solid validity, pairwise intersection checks at the default pose, and 25 sampled poses: shoulder 0/22.5/45/67.5/90 degrees and elbow -90/-45/0/45/90 degrees. All reported intersections must be empty before delivery. Sampling is not proof of a continuous collision-free sweep or physical load capacity. Some poses can put the tool below the mounting plane outside the base footprint; consider the surrounding table/workspace before operating.
+
+The README's 190 mm reach is the sum of link lengths; tool and motor offsets affect the full collision envelope. The model is a printable prototype requiring belt fit, fastener, retention, strength and motor-load checks on actual hardware before operation.

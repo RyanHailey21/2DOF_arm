@@ -1,0 +1,47 @@
+from .common import *
+import cad_config as C
+
+def motor_x(p):
+    return p.UpperLength.Value-math.sqrt(p.ElbowCenter.Value**2-C.ELBOW_MOTOR_Z**2)
+
+def upper(p):
+    L=p.UpperLength.Value
+    mx=L-math.sqrt(C.center_for_belt(228)**2-C.ELBOW_MOTOR_Z**2)
+    # Slot clears all of the distal beam: only two fork cheeks remain after x=L-25.
+    shape=fuse([cy(14,-18.5,12),box(0,-18.5,-10,L-25,12,20),
+        box(L-40,-18.5,9,15,42,7),
+        box(L-25,-12.5,-9,25,6,18),cy(14,-12.5,6,L,0),
+        box(L-40,17.5,-9,40,6,25),cy(14,17.5,6,L,0)])
+    tools=[cy(p.PivotBore.Value/2,-20,16),cy(p.PivotBore.Value/2,-14,40,L,0)]
+    tools+=bolt_holes_y(20,3.4,-20,16)
+    for z in (-6,6):
+        tools.append(cy(1.7,-20,16,mx+15,z))
+    # Rounded weight-reduction window, safely proximal to the fork bridge.
+    if L>=90:
+        window=fuse([box(48,-20,-4,L-86,16,8),cy(4,-20,16,48,0),cy(4,-20,16,L-38,0)])
+        tools.append(window)
+    return cut(shape,tools)
+
+def proximal_motor_bracket(p):
+    # Removable carrier. It docks at two M3 holes on the shoulder-side beam.
+    # Clamping the motor can places the entire saddle outboard of the base tower.
+    mx=p.UpperLength.Value-math.sqrt(C.center_for_belt(228)**2-C.ELBOW_MOTOR_Z**2)
+    s=fuse([box(mx+6,-6,-10,18,3,20),
+        box(mx+10,-3,-3,13,37.2,6),
+        box(mx+17,28.2,-36,6,6,39),
+        box(mx-17,27.2,-36,40,21,3)])
+    tools=[cy(1.7,-7,6,mx+15,z) for z in (-6,6)]
+    for x in (mx-12,mx+12):
+        tools.append(capsule_slot_z(x,32.7,-38,p.TensionTravel.Value,3.4,8))
+    return cut(s,tools)
+
+def forearm(p):
+    L=p.ForearmLength.Value
+    shape=fuse([cy(13,-5,8),box(0,-5,-6,L-5,8,12),
+        Part.makeCylinder(13,6,V(L-6,-1,0),X)])
+    tools=[cy(p.PivotBore.Value/2,-7,12)]+bolt_holes_y(20,3.4,-7,12)
+    tools.append(Part.makeCylinder(3,8,V(L-7,-1,0),X))
+    for i in range(4):
+        a=math.pi/4+i*math.pi/2
+        tools.append(Part.makeCylinder(1.7,8,V(L-7,-1+9*math.cos(a),9*math.sin(a)),X))
+    return cut(shape,tools)

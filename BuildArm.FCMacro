@@ -1,0 +1,29 @@
+import sys, os, importlib
+project = r'C:\Users\ryanh\2DOF_arm'
+if project not in sys.path:
+    sys.path.insert(0,project)
+for module_name in list(sys.modules):
+    if module_name in ('cad_config','arm_model','build_arm','parts','verification') or module_name.startswith(('parts.','verification.')):
+        module_file=getattr(sys.modules[module_name],'__file__','')
+        if module_file and not os.path.abspath(module_file).lower().startswith(project.lower()+os.sep):
+            del sys.modules[module_name]
+import arm_model, build_arm
+# Existing model: reattach the proxies and preserve edits. Otherwise build a new model.
+doc = App.ActiveDocument
+if doc and doc.getObject('Parameters') and doc.getObject('ArmAssembly'):
+    arm_model.Parameters(doc.getObject('Parameters'))
+    import ast
+    for obj in doc.Objects:
+        if hasattr(obj,'Factory'):
+            obj.Proxy=arm_model.Geometry.__new__(arm_model.Geometry)
+            obj.ViewObject.Proxy=0
+            obj.ViewObject.Visibility=True
+            obj.touch()
+    arm_model.pose(doc)
+    doc.recompute()
+    arm_model.refresh_joint_references(doc)
+    for name in ('ArmAssembly','GroundAssembly','UpperAssembly','ForearmAssembly'):
+        doc.getObject(name).ViewObject.Visibility=True
+    Gui.activeDocument().activeView().fitAll()
+else:
+    build_arm.build()
