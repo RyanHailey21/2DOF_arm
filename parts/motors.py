@@ -13,12 +13,13 @@ def saddle(x,z,face,cap=False,offset=3):
     # 0.5 mm pocket clearance; lower half and removable cap use M3 through bolts.
     y=face+offset
     if not cap:
-        s=fuse([box(x-16,y-6,z-10,32,18,3),box(x-14,y,z-7,28,12,7)])
+        front_offset=4 if offset==15 else 6
+        s=fuse([box(x-16,y-front_offset,z-10,32,12+front_offset,3),box(x-14,y,z-7,28,12,7)])
         s=s.cut(box(x-6.5,y-1,z-5.5,13,14,7))
     else:
         s=box(x-14,y,z+0.5,28,12,8)
         s=s.cut(box(x-6.5,y-1,z-1,13,14,6.5))
     tools=[Part.makeCylinder(1.7,24,V(x+dx,y+6,z-12)) for dx in (-10.25,10.25)]
     if not cap:
-        tools += [Part.makeCylinder(1.7,6,V(x+dx,y-1.5,z-12)) for dx in (-12,12)]
+        tools += [Part.makeCylinder(1.7,6,V(x+dx,y-(0.5 if offset==15 else 1.5),z-12)) for dx in (-12,12)]
     return cut(s,tools)

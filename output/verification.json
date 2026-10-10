@@ -2,7 +2,7 @@
   "static": {
     "invalid_shapes": [],
     "intersections": [],
-    "solid_objects": 29,
+    "solid_objects": 40,
     "single_solid_parts_valid": true,
     "intentional_compounds": [
       "ShoulderCouplers",
@@ -11,10 +11,12 @@
     ]
   },
   "motion": {
-    "sampled_poses": 25,
+    "sampled_poses": 35,
     "shoulder_samples": [
       0,
+      11.25,
       22.5,
+      35,
       45,
       67.5,
       90
@@ -50,8 +52,27 @@
     "boss_to_collar_gap_mm": 2
   },
   "stl": {
-    "count": 20,
+    "count": 27,
     "all_watertight": true,
     "all_on_bed": true
+  },
+  "encoders": {
+    "board_mm": [
+      23,
+      23
+    ],
+    "assumed_hole_pitch_mm": 17,
+    "hole_clearance_mm": 3.4,
+    "magnet_assumption_mm": [
+      6,
+      2.5
+    ],
+    "lateral_adjustment_mm": 2,
+    "gap_range_mm": [
+      0.5,
+      3
+    ],
+    "default_gap_mm": 2,
+    "board_clamps": false
   }
 }

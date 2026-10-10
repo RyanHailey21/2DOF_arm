@@ -24,6 +24,7 @@ def build():
     p.addProperty('App::PropertyString','MotorDrawing','Source').MotorDrawing='GA12-N20_Motor_Datasheet.pdf, page 2: 9 mm gearbox + 15 mm can'
     p.addProperty('App::PropertyString','ModelNotes','Source').ModelNotes='Nominal GT2 grooves; smooth belt envelopes; drawing overrides README motor dimensions. Run BuildArm.FCMacro before parameter edits.'
     arm_model.Parameters(p)
+    arm_model.encoders.ensure_parameters(p)
     assembly=doc.addObject('Assembly::AssemblyObject','ArmAssembly')
     assembly.Label='Belt arm | 2 revolute joints'
     ground=doc.addObject('App::Part','GroundAssembly'); ground.Label='Ground | base and shoulder drive'
@@ -60,13 +61,21 @@ def build():
     feature(fore,'ElbowPulley','Elbow 48T GT2 | 20 mm M3 PCD','pulley',('elbow',False),color=orange)
     feature(ground,'ShoulderAxle','Shoulder M5 shaft | 58 mm','axle',(2.5,-29,58,0,65),color=(0.8,0.8,0.82),printable_part=False)
     feature(upper,'ElbowAxle','Elbow M5 shaft | 42 mm','axle',(2.5,-15.5,42,100,0),color=(0.8,0.8,0.82),printable_part=False)
-    for group,name,interval,x in [(ground,'ShoulderLeft',(-19.5,-19),0),(ground,'ShoulderRight',(9.5,19.5),0),
-        (upper,'ElbowLeft',(-6,-5.5),100),(upper,'ElbowRight',(14,17),100)]:
+    for group,name,interval,x in [(ground,'ShoulderLeft',(-19.5,-19),0),
+        (upper,'ElbowLeft',(-6,-5.5),100)]:
         z=65 if group==ground else 0
         feature(group,name+'Spacer',name+' M5 spacer','ring',(5,2.75,interval[0],interval[1]-interval[0],x,z),color=dark)
+    # Larger journal spacers clear the rotating 12 mm OD magnet sleeve.
+    feature(ground,'ShoulderJournalSpacer','Shoulder | outboard sleeve spacer','ring',(9,6.15,13,6.5,0,65),color=dark)
     feature(upper,'ShoulderCouplers','Shoulder pulley | four stand-off spacers','coupling',color=dark)
-    feature(upper,'ShoulderCouplingBolts','Shoulder | 4 x M3 coupling shanks','boltset',(-19,28.5,0,0),color=(0.8,0.8,0.82),printable_part=False)
-    feature(fore,'ElbowCouplingBolts','Elbow | 4 x M3 coupling shanks','boltset',(-5.5,19.5,0,0),color=(0.8,0.8,0.82),printable_part=False)
+    feature(upper,'ShoulderCouplingBolts','Shoulder | 4 x M3 coupling shanks','boltset',(-19,32,0,0),color=(0.8,0.8,0.82),printable_part=False)
+    feature(fore,'ElbowCouplingBolts','Elbow | 4 x M3 coupling shanks','boltset',(-5.5,23,0,0),color=(0.8,0.8,0.82),printable_part=False)
+    for joint,fixed,moving in [('shoulder',ground,upper),('elbow',upper,fore)]:
+        for kind in ('mount','tray','board','sleeve','insert','magnet'):
+            group=moving if kind in ('sleeve','insert','magnet') else fixed
+            feature(group,joint.title()+'Encoder'+kind.title(),joint.title()+' AS5600 | '+kind,
+                'encoder_'+kind,(joint,),color=(0.25,0.62,0.56) if kind not in ('board','magnet') else (0.82,0.83,0.77),
+                printable_part=kind not in ('board','magnet'))
     doc.recompute()
     arm_model.pose(doc)
     import JointObject

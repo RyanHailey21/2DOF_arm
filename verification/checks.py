@@ -37,8 +37,9 @@ def sampled_motion(doc,objects):
     from parts.common import V,Y
     p=doc.Parameters
     groups={o.Name:next(g.Name for g in o.InList if g.TypeId=='App::Part') for o in objects}
-    failures=[]; count=0
-    for shoulder in (0,22.5,45,67.5,90):
+    failures=[]; count=0; relative_cache={}
+    shoulder_samples=(0,11.25,22.5,35,45,67.5,90)
+    for shoulder in shoulder_samples:
         for elbow in (-90,-45,0,45,90):
             theta=math.radians(shoulder)
             placements={
@@ -51,11 +52,24 @@ def sampled_motion(doc,objects):
                 shapes[o.Name]=s
             for a,b in itertools.combinations(objects,2):
                 if groups[a.Name]==groups[b.Name]: continue
+                pair_groups={groups[a.Name],groups[b.Name]}
+                if pair_groups=={'GroundAssembly','UpperAssembly'}: signature=(shoulder,)
+                elif pair_groups=={'UpperAssembly','ForearmAssembly'}: signature=(elbow,)
+                else: signature=(shoulder,elbow)
+                cache_key=(a.Name,b.Name,signature)
+                if cache_key in relative_cache:
+                    vol=relative_cache[cache_key]
+                    if vol>0.0001:
+                        failures.append({'shoulder_deg':shoulder,'elbow_deg':elbow,'a':a.Name,'b':b.Name,'volume_mm3':round(vol,6)})
+                    continue
                 sa,sb=shapes[a.Name],shapes[b.Name]
-                if not sa.BoundBox.intersect(sb.BoundBox): continue
+                if not sa.BoundBox.intersect(sb.BoundBox):
+                    relative_cache[cache_key]=0
+                    continue
                 vol=sa.common(sb).Volume
+                relative_cache[cache_key]=vol
                 if vol>0.0001:
                     failures.append({'shoulder_deg':shoulder,'elbow_deg':elbow,'a':a.Name,'b':b.Name,'volume_mm3':round(vol,6)})
             count+=1
-    return {'sampled_poses':count,'shoulder_samples':[0,22.5,45,67.5,90],'elbow_samples':[-90,-45,0,45,90],
+    return {'sampled_poses':count,'shoulder_samples':list(shoulder_samples),'elbow_samples':[-90,-45,0,45,90],
             'intersections':failures,'continuous_sweep_proven':False}

@@ -12,7 +12,10 @@ def export_print_parts(doc,root):
         for index,solid in enumerate(obj.Shape.Solids,1):
             shape=solid.copy()
             # Clamp caps/saddles and the base have horizontal print faces already.
-            if obj.Factory not in ('base','saddle','cap'):
+            if obj.Factory=='encoder_tray':
+                # Flat rear face on the bed, PCB stand-offs pointing upward.
+                shape.rotate(App.Vector(),App.Vector(1,0,0),-90)
+            elif obj.Factory not in ('base','saddle','cap'):
                 shape.rotate(App.Vector(),App.Vector(1,0,0),90)
             bounds=shape.BoundBox
             shape.translate(App.Vector(-bounds.XMin,-bounds.YMin,-bounds.ZMin))

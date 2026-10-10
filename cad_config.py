@@ -25,13 +25,13 @@ TOOL_PILOT = 6.0
 SHOULDER_STACK = {
     'left_tower': (-26.0, -20.0), 'left_spacer': (-19.5, -19.0),
     'hub': (-18.5, -6.5), 'coupling_spacer': (-6.0, -0.5),
-    'pulley': (0.0, 9.0), 'right_spacer': (9.5, 19.5),
+    'pulley': (0.0, 9.0), 'carrier_flange': (9.5, 12.5), 'right_spacer': (13.0, 19.5),
     'right_tower': (20.0, 26.0),
 }
 ELBOW_STACK = {
     'left_fork': (-12.5, -6.5), 'left_spacer': (-6.0, -5.5),
     'hub': (-5.0, 3.0), 'pulley': (4.5, 13.5),
-    'right_spacer': (14.0, 17.0), 'right_fork': (17.5, 23.5),
+    'carrier_flange': (14.0, 17.0), 'right_fork': (17.5, 23.5),
 }
 
 def belt_length(c):

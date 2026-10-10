@@ -2,7 +2,7 @@
   {
     "file": "BaseStand.stl",
     "source_feature": "BaseStand",
-    "triangles": 2396,
+    "triangles": 2908,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false
@@ -10,7 +10,7 @@
   {
     "file": "UpperArm.stl",
     "source_feature": "UpperArm",
-    "triangles": 3174,
+    "triangles": 3686,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false
@@ -19,6 +19,14 @@
     "file": "Forearm.stl",
     "source_feature": "Forearm",
     "triangles": 3032,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ProximalMotorBracket.stl",
+    "source_feature": "ProximalMotorBracket",
+    "triangles": 1038,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false
@@ -96,14 +104,6 @@
     "thin_purchased_washer_recommended": true
   },
   {
-    "file": "ShoulderRightSpacer.stl",
-    "source_feature": "ShoulderRightSpacer",
-    "triangles": 504,
-    "mesh_solid": true,
-    "z_min_mm": 0.0,
-    "thin_purchased_washer_recommended": false
-  },
-  {
     "file": "ElbowLeftSpacer.stl",
     "source_feature": "ElbowLeftSpacer",
     "triangles": 504,
@@ -112,8 +112,8 @@
     "thin_purchased_washer_recommended": true
   },
   {
-    "file": "ElbowRightSpacer.stl",
-    "source_feature": "ElbowRightSpacer",
+    "file": "ShoulderJournalSpacer.stl",
+    "source_feature": "ShoulderJournalSpacer",
     "triangles": 504,
     "mesh_solid": true,
     "z_min_mm": 0.0,
@@ -152,9 +152,65 @@
     "thin_purchased_washer_recommended": false
   },
   {
-    "file": "ProximalMotorBracket.stl",
-    "source_feature": "ProximalMotorBracket",
-    "triangles": 1040,
+    "file": "ShoulderEncoderMount.stl",
+    "source_feature": "ShoulderEncoderMount",
+    "triangles": 1260,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderEncoderTray.stl",
+    "source_feature": "ShoulderEncoderTray",
+    "triangles": 3128,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderEncoderSleeve.stl",
+    "source_feature": "ShoulderEncoderSleeve",
+    "triangles": 2514,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ShoulderEncoderInsert.stl",
+    "source_feature": "ShoulderEncoderInsert",
+    "triangles": 856,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowEncoderMount.stl",
+    "source_feature": "ElbowEncoderMount",
+    "triangles": 1264,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowEncoderTray.stl",
+    "source_feature": "ElbowEncoderTray",
+    "triangles": 3128,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowEncoderSleeve.stl",
+    "source_feature": "ElbowEncoderSleeve",
+    "triangles": 2514,
+    "mesh_solid": true,
+    "z_min_mm": 0.0,
+    "thin_purchased_washer_recommended": false
+  },
+  {
+    "file": "ElbowEncoderInsert.stl",
+    "source_feature": "ElbowEncoderInsert",
+    "triangles": 856,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false

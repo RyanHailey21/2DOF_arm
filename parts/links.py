@@ -12,7 +12,8 @@ def upper(p):
         box(L-40,-18.5,9,15,42,7),
         box(L-25,-12.5,-9,25,6,18),cy(14,-12.5,6,L,0),
         box(L-40,17.5,-9,40,6,25),cy(14,17.5,6,L,0)])
-    tools=[cy(p.PivotBore.Value/2,-20,16),cy(p.PivotBore.Value/2,-14,40,L,0)]
+    tools=[cy(p.PivotBore.Value/2,-20,16),cy(p.PivotBore.Value/2,-14,9,L,0),cy(6.15,16.5,8,L,0)]
+    tools += [cy(1.7,16.5,8,L+x,6) for x in (-30,-16)]
     tools+=bolt_holes_y(20,3.4,-20,16)
     for z in (-6,6):
         tools.append(cy(1.7,-20,16,mx+15,z))
@@ -32,7 +33,7 @@ def proximal_motor_bracket(p):
         box(mx-17,27.2,-36,40,21,3)])
     tools=[cy(1.7,-7,6,mx+15,z) for z in (-6,6)]
     for x in (mx-12,mx+12):
-        tools.append(capsule_slot_z(x,32.7,-38,p.TensionTravel.Value,3.4,8))
+        tools.append(capsule_slot_z(x,33.7,-38,p.TensionTravel.Value,3.4,8))
     return cut(s,tools)
 
 def forearm(p):

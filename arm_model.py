@@ -1,6 +1,6 @@
 """Parametric FreeCAD features. Load BuildArm.FCMacro before editing a saved model."""
 import FreeCAD as App
-from parts import base, links, motors, transmission
+from parts import base, links, motors, transmission, encoders
 from parts.common import *
 
 class Parameters:
@@ -28,6 +28,17 @@ class Geometry:
         elif obj.Factory=='upper': s=links.upper(p)
         elif obj.Factory=='bracket': s=links.proximal_motor_bracket(p)
         elif obj.Factory=='forearm': s=links.forearm(p)
+        elif obj.Factory.startswith('encoder_'):
+            joint=a[0]
+            kind=obj.Factory[8:]
+            if kind=='sleeve': s=encoders.sleeve(joint)
+            elif kind=='insert': s=encoders.insert(p)
+            elif kind=='magnet': s=encoders.magnet(p)
+            elif kind=='mount': s=encoders.mount(p,joint)
+            elif kind=='tray': s=encoders.tray(p,joint)
+            elif kind=='board': s=encoders.board(p,joint)
+            else: raise ValueError(kind)
+            s=encoders.local_shift(s,p,joint,kind in ('sleeve','insert','magnet'),kind in ('tray','board'))
         elif obj.Factory in ('gearbox','can','shaft','saddle','cap'):
             elbow=a[0]=='elbow'
             x,z,face=(links.motor_x(p),-22.,19.2) if elbow else (-p.ShoulderCenter.Value,p.ShoulderHeight.Value,14.7)

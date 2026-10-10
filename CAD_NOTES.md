@@ -24,22 +24,19 @@ The separate proximal carrier bolts to the upper beam through two M3 holes. The 
 
 Putting both motors on the stationary base would remove all elbow-motor weight from the moving arm, but requires a coaxial shoulder transfer stage and coordinated drive kinematics. The current design keeps a straightforward independently driven elbow with fewer shafts and bearings.
 
-## Planned joint feedback: AS5600 modules
+## Joint feedback: AS5600 modules
 
-Selected hardware: Teyleten Robot AS5600 five-pack, ASIN **B0FQNXHPCF** ([product listing](https://www.amazon.com/dp/B0FQNXHPCF)). The supplied product image gives a **23 x 23 mm** board outline. Mounting-hole pitch, board thickness, chip-center offset, connector height, magnet inclusion, and magnet dimensions remain unverified. The product listing could not be retrieved during the initial check; dimensions from a different seller's board must not be treated as dimensions of this module.
+Selected hardware: Teyleten Robot AS5600 five-pack, ASIN **B0FQNXHPCF**. The supplied image specifies a **23 x 23 mm** PCB. The model uses a **17 x 17 mm** square hole pattern and four 3.4 mm M3 clearance holes. [Zaitronics specifies 17 mm mounting-hole spacing for its 23 mm AS5600 module](https://zaitronics.com.au/collections/encoders/products/as5600-magnetic-angle-encoder); this is a reasonable provisional pattern, not confirmation of the Teyleten board. `EncoderHolePitch` is editable. Board thickness (1.6 mm), chip height (1.5 mm), chip centered on the board, and magnet dimensions remain assumptions.
 
-Intended arrangement:
+Each board screws directly onto four short stand-offs on a simple printed plate. There are no board clamps. Two slotted M3 attachment points provide +/-2 mm X/Z centering. Set `ShoulderEncoderX/Z` or `ElbowEncoderX/Z` to represent the chosen alignment. Use washers or spacers between the plate and fixed bracket to set the axial position; `ShoulderEncoderGap` and `ElbowEncoderGap` model a 0.5-3 mm chip-to-magnet gap (2 mm default). Keep the chip facing the magnet, with screw heads clear of components and solder pads. Measure the actual hole diameter and use smaller screws with washers if needed.
 
-- Shoulder sensor board fixed to the base; its coaxial magnet rotates with the upper arm.
-- Elbow sensor board fixed to the upper arm; its coaxial magnet rotates with the forearm. This measures the elbow angle relative to the upper arm.
-- Measure the joint output, after the belt reduction, so feedback reflects actual link position.
-- Use removable printed board carriers with lateral centering and axial gap adjustment, connector access and wire strain relief. Board attachment must accommodate unverified hole spacing; do not release fixed-hole mounts from the image alone.
-- The current M5 pivot shafts belong to the stationary supporting components. Gluing a magnet to these stationary shafts will not produce joint feedback. The next mechanical revision must provide a positively coupled rotating magnet carrier or a rotating shaft locked to the moving hub, with an unobstructed coaxial sensor position.
-- A magnet-pocket insert can be finalized after confirming the actual magnet dimensions. Do not assume an ordinary axially magnetized disc is suitable.
+The shoulder board is fixed to the base, and the elbow board is fixed to the upper arm. Each magnet rotates with the output link after the belt reduction. A hollow printed sleeve bolts to the driven pulley and passes around the fixed M5 shaft, through a 12.3 mm outboard journal bore. Its removable keyed insert holds the magnet. The journal has 0.15 mm nominal radial clearance; ream and check free movement after printing. Four M3 heat-set inserts in each sleeve flange use provisional 4.3 mm pilots for 4.6 mm OD x 3 mm inserts; verify against your actual inserts with a fit coupon. A radial M3 grub screw retains the keyed magnet insert. Bond the magnet into its pocket.
 
-The [ams OSRAM AS5600 datasheet](https://www.mouser.com/datasheet/3/5912/1/AS5600_DS000365_5_00.pdf) specifies a diametrically magnetized on-axis magnet. Its typical magnet-to-package air gap is 0.5-3 mm, dependent on the magnet, and should be tuned using the magnetic-status/AGC readings. For a 6 mm reference magnet it specifies at most 0.25 mm rotational-axis displacement from package center. Center the magnet on the chip, not an assumed board center.
+Magnet pockets default to **6 mm diameter x 2.5 mm thickness**, with 0.3 mm diametral clearance. Change `EncoderMagnetDiameter/Thickness` to suit your magnets. These defaults do not establish what the kit includes. The [ams OSRAM AS5600 datasheet](https://www.mouser.com/datasheet/3/5912/1/AS5600_DS000365_5_00.pdf) calls for a diametrically magnetized on-axis magnet. Tune the gap using magnetic-status/AGC readings, and center the rotational axis on the chip; the 6 mm reference magnet has a maximum 0.25 mm lateral displacement specification.
 
-Both AS5600 devices use I2C address **0x36**. For independent readings, use separate controller I2C buses, an I2C multiplexer, or separate analog/PWM inputs. Verify the exact breakout's supply and pull-up wiring before connecting it to the controller. Encoder mounts and magnets are **not yet included in the current CAD or print exports**.
+Print board plates with their flat rear face on the bed and stand-offs upward; sleeves flange-down; magnet inserts shank-down with a tapered cup transition. These orientations are included in the STL exports. Fixed brackets may need localized supports beneath their offset arms. Boards and magnets are reference geometry, excluded from print exports. Mount screws, spacers, heat-set inserts and grub screws are required hardware and are not fully modeled.
+
+Both AS5600 devices use I2C address **0x36**. Use separate I2C buses, an I2C multiplexer, or separate analog/PWM inputs. Check the breakout's supply and pull-up wiring before connecting it.
 
 ## FDM fabrication
 
@@ -53,6 +50,6 @@ Both AS5600 devices use I2C address **0x36**. For independent readings, use sepa
 
 ## Verification and limits
 
-`output/verification.json` records solid validity, pairwise intersection checks at the default pose, and 25 sampled poses: shoulder 0/22.5/45/67.5/90 degrees and elbow -90/-45/0/45/90 degrees. All reported intersections must be empty before delivery. Sampling is not proof of a continuous collision-free sweep or physical load capacity. Some poses can put the tool below the mounting plane outside the base footprint; consider the surrounding table/workspace before operating.
+`output/verification.json` records solid validity, pairwise intersection checks at the default pose, and 35 sampled poses: shoulder 0/11.25/22.5/35/45/67.5/90 degrees and elbow -90/-45/0/45/90 degrees. All reported intersections must be empty before delivery. Sampling is not proof of a continuous collision-free sweep or physical load capacity. Some poses can put the tool below the mounting plane outside the base footprint; consider the surrounding table/workspace before operating.
 
 The README's 190 mm reach is the sum of link lengths; tool and motor offsets affect the full collision envelope. The model is a printable prototype requiring belt fit, fastener, retention, strength and motor-load checks on actual hardware before operation.
