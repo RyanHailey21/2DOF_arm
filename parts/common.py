@@ -19,6 +19,24 @@ def fuse(shapes):
 def cut(shape, tools):
     return shape.cut(Part.makeCompound(tools)).removeSplitter() if tools else shape
 
+def fillet_at(shape, radius, centers):
+    """Select designed straight edges geometrically, never by topology index.
+
+    Fail visibly when a parameter change invalidates an edge or its fillet.
+    Silently omitting a structural blend would hide a failed rebuild.
+    """
+    edges=[]
+    for point in centers:
+        matches=[e for e in shape.Edges if isinstance(e.Curve,Part.Line)
+                 and (e.CenterOfMass-V(*point)).Length<1e-5]
+        if len(matches)!=1:
+            raise ValueError('Fillet edge missing or ambiguous at '+str(point))
+        edges.append(matches[0])
+    result=shape.makeFillet(radius,edges)
+    if not result.isValid() or len(result.Solids)!=1:
+        raise ValueError('Invalid structural fillet')
+    return result
+
 def ring(ro,ri,y,h,x=0,z=0):
     return cy(ro,y,h,x,z).cut(cy(ri,y-1,h+2,x,z))
 

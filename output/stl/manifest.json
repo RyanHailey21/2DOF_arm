@@ -2,7 +2,7 @@
   {
     "file": "BaseStand.stl",
     "source_feature": "BaseStand",
-    "triangles": 2908,
+    "triangles": 3228,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false
@@ -10,7 +10,7 @@
   {
     "file": "UpperArm.stl",
     "source_feature": "UpperArm",
-    "triangles": 3686,
+    "triangles": 3812,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false
@@ -18,7 +18,7 @@
   {
     "file": "Forearm.stl",
     "source_feature": "Forearm",
-    "triangles": 3032,
+    "triangles": 3384,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false
@@ -26,7 +26,7 @@
   {
     "file": "ProximalMotorBracket.stl",
     "source_feature": "ProximalMotorBracket",
-    "triangles": 1038,
+    "triangles": 1174,
     "mesh_solid": true,
     "z_min_mm": 0.0,
     "thin_purchased_washer_recommended": false

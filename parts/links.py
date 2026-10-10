@@ -21,7 +21,10 @@ def upper(p):
     if L>=90:
         window=fuse([box(48,-20,-4,L-86,16,8),cy(4,-20,16,48,0),cy(4,-20,16,L-38,0)])
         tools.append(window)
-    return cut(shape,tools)
+    shape=cut(shape,tools)
+    hub_transition=math.sqrt(14**2-10**2)
+    return fillet_at(shape,2,[(hub_transition,-12.5,-10),
+        (hub_transition,-12.5,10),(L-40,-12.5,10)])
 
 def proximal_motor_bracket(p):
     # Removable carrier. It docks at two M3 holes on the shoulder-side beam.
@@ -34,15 +37,24 @@ def proximal_motor_bracket(p):
     tools=[cy(1.7,-7,6,mx+15,z) for z in (-6,6)]
     for x in (mx-12,mx+12):
         tools.append(capsule_slot_z(x,33.7,-38,p.TensionTravel.Value,3.4,8))
-    return cut(s,tools)
+    s=cut(s,tools)
+    # Small radius preserves the nearby M3 holes and docking face.
+    return fillet_at(s,1,[(mx+16.5,-3,-3),(mx+16.5,-3,3)])
 
 def forearm(p):
     L=p.ForearmLength.Value
     shape=fuse([cy(13,-5,8),box(0,-5,-6,L-5,8,12),
         Part.makeCylinder(13,6,V(L-6,-1,0),X)])
     tools=[cy(p.PivotBore.Value/2,-7,12)]+bolt_holes_y(20,3.4,-7,12)
+    # Rounded central opening leaves 3.5 mm upper/lower rails and solid
+    # material around both end interfaces. It is not a strength rating.
+    if L>=70:
+        tools.append(fuse([box(24,-7,-2.5,L-46,12,5),
+            cy(2.5,-7,12,24,0),cy(2.5,-7,12,L-22,0)]))
     tools.append(Part.makeCylinder(3,8,V(L-7,-1,0),X))
     for i in range(4):
         a=math.pi/4+i*math.pi/2
         tools.append(Part.makeCylinder(1.7,8,V(L-7,-1+9*math.cos(a),9*math.sin(a)),X))
-    return cut(shape,tools)
+    shape=cut(shape,tools)
+    hub_transition=math.sqrt(13**2-6**2)
+    return fillet_at(shape,2,[(hub_transition,-1,-6),(hub_transition,-1,6)])

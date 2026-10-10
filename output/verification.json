@@ -74,5 +74,72 @@
     ],
     "default_gap_mm": 2,
     "board_clamps": false
+  },
+  "design_revision": {
+    "date": "2026-10-10",
+    "volumes_mm3": {
+      "BaseStand": {
+        "before": 103221.08433758073,
+        "after": 104756.92936526934
+      },
+      "Forearm": {
+        "before": 13398.430047936321,
+        "after": 11481.350415256835
+      },
+      "ShoulderSaddle": {
+        "before": 2985.5087746635163,
+        "after": 3032.3087746635147
+      },
+      "ShoulderCap": {
+        "before": 1762.7327556980078,
+        "after": 1809.5327556980078
+      },
+      "ElbowSaddle": {
+        "before": 2788.2118490441644,
+        "after": 2835.011849044164
+      },
+      "ElbowCap": {
+        "before": 1762.7327556980078,
+        "after": 1809.5327556980085
+      }
+    },
+    "forearm_volume_reduction_percent": 14.30824078508185,
+    "nominal_clamp_total_vertical_clearance_mm": 0.4,
+    "clamp_split_gap_mm": 0.5,
+    "nominal_shoulder_slot_travel_each_direction_mm": 4,
+    "load_capacity_verified": false
+  },
+  "fillets": {
+    "radii_mm": {
+      "BaseStand": 2,
+      "UpperArm": 2,
+      "Forearm": 2,
+      "ProximalMotorBracket": 1
+    },
+    "selected_edge_counts": {
+      "BaseStand": 4,
+      "UpperArm": 3,
+      "Forearm": 2,
+      "ProximalMotorBracket": 2
+    },
+    "volumes_mm3": {
+      "BaseStand": {
+        "before": 104756.92936526934,
+        "after": 104877.1063937668
+      },
+      "UpperArm": {
+        "before": 35156.69225642506,
+        "after": 35168.70461060522
+      },
+      "Forearm": {
+        "before": 11481.350415256835,
+        "after": 11484.658731388938
+      },
+      "ProximalMotorBracket": {
+        "before": 7310.457894132582,
+        "after": 7316.037541884244
+      }
+    },
+    "stress_improvement_quantified": false
   }
 }

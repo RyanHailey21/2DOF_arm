@@ -16,7 +16,10 @@ if doc and doc.getObject('Parameters') and doc.getObject('ArmAssembly'):
     for obj in doc.Objects:
         if hasattr(obj,'Factory'):
             obj.Proxy=arm_model.Geometry.__new__(arm_model.Geometry)
+            appearance={key:getattr(obj.ViewObject,key) for key in ('ShapeColor','LineColor','Transparency','DisplayMode')}
             obj.ViewObject.Proxy=0
+            for key,value in appearance.items():
+                setattr(obj.ViewObject,key,value)
             obj.ViewObject.Visibility=True
             obj.touch()
     arm_model.pose(doc)

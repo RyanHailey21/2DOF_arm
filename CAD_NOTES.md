@@ -50,6 +50,51 @@ Both AS5600 devices use I2C address **0x36**. Use separate I2C buses, an I2C mul
 
 ## Verification and limits
 
+### Fillets and hardware follow-up (2026-10-10)
+
+Structural blends are built into the source geometry: R2 mm at the two inner tower-to-foot roots and two motor-pedestal roots; R2 mm at both upper-arm hub/beam transitions and the upper-arm bridge step; R2 mm at both forearm hub/beam transitions; R1 mm at the motor-carrier arm/docking-plate roots. Edge selection uses geometric coordinates rather than unstable edge numbers and fails visibly if a parameter change invalidates the blend. Bearing bores, pulley teeth, belt guides, clamp pockets, bolt seats, and tool mating faces are unchanged. The improvement in stress distribution has not been quantified by FEA.
+
+**Fasteners are required.** The following is a count of modeled mounting provisions, not an order-ready BOM; lengths, head styles, nut access and retention still need to be resolved in CAD with the selected hardware.
+
+| Location | Provision |
+| --- | --- |
+| Pulley-to-link/sleeve couplings | 8 M3 screws, 8 sleeve-flange heat-set inserts |
+| Two motor clamp caps | 4 M3 through screws with nuts |
+| Two slotted motor carriages | 4 M3 screws with washers and nuts |
+| Removable elbow motor carrier | 2 M3 through screws, nuts, and docking shims |
+| Fixed encoder brackets | 4 M3 screws with appropriate retention |
+| Slotted encoder trays | 4 M3 screws, washers, spacers as needed, and nuts |
+| Encoder PCBs | 8 nominal M3 mounting points; confirm actual PCB hole size and retention |
+| Pinion collars and magnet inserts | 4 M3 grub screws total; modeled pilots require tapping or revised inserts |
+| Base attachment | 4 M5 clearance holes; fasteners depend on the mounting surface |
+| Tool flange | 4 M3 clearance holes; tool-dependent fasteners |
+| Shoulder and elbow pivots | 2 nominal 5 mm shafts, with defined axial retention and thrust washers/spacers |
+
+**Bearings:** ball bearings are not mandatory for a light, low-speed demonstration. The existing printed bores and journals act as plain bearing surfaces. For repeated use, replaceable bushings or ball bearings deserve a separate hardware design pass. Prefer a controlled, unthreaded running surface on a shaft or shoulder bolt rather than threads rubbing inside the joint. Specify running clearances and axial restraint so tightening retention hardware does not squeeze the rotating link.
+
+The current architecture includes both 5 mm pivot hardware and rotating 12 mm OD encoder sleeves inside 12.3 mm support bores. A bearing revision must resolve both interfaces and their load paths; putting a 5 mm bearing into a tower alone does not support the rotating encoder sleeve. Select the actual bearing/bushing, housing fit, shoulders, spacers and retention together, then revise the axial stacks and check hardware access/collisions. No bearing pockets or fully detailed screw heads/nuts were added in this fillet pass.
+
+Manufacturer references for the next bearing design pass: [igus shaft selection guidance](https://blog.igus.eu/knowledge-base/what-shafts-should-i-use-for-iglidur-plain-bearings/) and [igus guidance on securing plain bearings](https://toolbox.igus.com/wp-content/uploads/2023/08/How-to-properly-secure-bearings.pdf). Shaft finish and housing retention are part of the selected bearing system, not universal printer tolerances.
+
+### Design review revision (2026-10-10)
+
+The geometry generators and saved CAD were revised together through FreeCAD MCP:
+
+- Both motor clamps now have 0.2 mm nominal vertical pocket clearance per side, instead of 0.5 mm. Taking up the resulting 0.4 mm clearance fits inside the 0.5 mm split gap, leaving 0.1 mm before the clamp faces meet. Previously the 1 mm total clearance exceeded the split gap, so closing the cap could not grip the nominal motor. These are assembly clearances, not a prediction of clamp force; print a clamp fit sample and measure the actual motor.
+- Shoulder carriage slots are centered on the nominal motor mounting holes at X = -46.889 +/-12 mm. The former slot centers were offset by 1.889 mm, leaving only 2.111 mm of travel in one direction. The revised nominal position has +/-4 mm slot travel. This is geometric slot travel, not validation of all tensioned belt states.
+- Four triangular ribs join the base towers to the foot. Positive-Y ribs stop at Z=24 mm to clear the moving motor carrier; negative-Y ribs reach Z=35 mm. These additions support the tower roots, but no stiffness or load-capacity increase has been quantified.
+- A rounded, 5 mm high through-window in the forearm preserves 3.5 mm top and bottom rails, the pivot bolt circle, and the tool flange. Forearm solid volume falls from 13,398.43 to 11,481.35 mm3 (14.31%). This reduces material and moving mass for equal material/fill assumptions, while also reducing section stiffness, especially out of the arm plane. It is not a strength optimization proven by FEA.
+- The reattachment macro preserves colors and display settings when replacing view proxies.
+
+Remaining design priorities, in order:
+
+1. Establish payload, speed, duty cycle, print material/orientation, and the actual motor gear ratio. Size the shoulder drive against the gravity moments of both links, payload, and the moving drive hardware; the supplied dimensional model alone cannot establish capacity.
+2. Resolve physical shaft retention and bearing fits. Current plain printed bores/journals, simplified shanks, and omitted nuts/heads do not establish preload, wear, backlash, or tool access. A bearing/bushing revision should follow selection of actual hardware rather than guessed dimensions.
+3. Validate clamp grip, belt meshing, pulley shaft engagement, tension travel, and encoder alignment on fit samples. Confirm the actual PCB hole pattern and magnet before printing all encoder parts.
+4. Add wiring strain relief and a cable route after defining connectors and wire bend requirements. Check the table/workspace and cable envelope across the intended motion range.
+
+The revised assembly is checked at the default pose and the same 35 sampled poses below. These checks cover modeled solids at nominal tension and encoder settings; they exclude omitted hardware, clamp deformation, cable motion, and continuous sweeps. The generated verification report includes before/after volumes.
+
 `output/verification.json` records solid validity, pairwise intersection checks at the default pose, and 35 sampled poses: shoulder 0/11.25/22.5/35/45/67.5/90 degrees and elbow -90/-45/0/45/90 degrees. All reported intersections must be empty before delivery. Sampling is not proof of a continuous collision-free sweep or physical load capacity. Some poses can put the tool below the mounting plane outside the base footprint; consider the surrounding table/workspace before operating.
 
 The README's 190 mm reach is the sum of link lengths; tool and motor offsets affect the full collision envelope. The model is a printable prototype requiring belt fit, fastener, retention, strength and motor-load checks on actual hardware before operation.
