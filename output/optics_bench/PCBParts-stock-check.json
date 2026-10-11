@@ -1,0 +1,400 @@
+{
+  "checked_date_local": "2026-10-10",
+  "source": "PCBParts MCP jlc_stock_check / live JLCPCB API",
+  "note": "JLCPCB inventory, not LCSC storefront stock or reserved inventory. No substitutions or orders made.",
+  "queries": [
+    {
+      "query": "C21190",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C21190\",\"model\":\"0603WAF1001T5E\",\"manufacturer\":\"UNI-ROYAL(Uniroyal Elec)\",\"package\":\"0603\",\"stock\":19337838,\"price\":0.0026,\"price_10\":0.002,\"library_type\":\"basic\",\"preferred\":false,\"category\":\"Resistors\",\"subcategory\":\"Chip Resistor - Surface Mount\",\"subcategory_id\":2980,\"mounting_type\":\"smd\",\"specs\":{\"Resistance\":\"1kΩ\",\"Operating Temperature\":\"-55℃~+155℃\",\"Power(Watts)\":\"100mW\",\"Type\":\"Thick Film Resistor\",\"Voltage-Supply(Max)\":\"75V\",\"Tolerance\":\"±1%\",\"Temperature Coefficient\":\"±100ppm/℃\"}}],\"page\":1,\"per_page\":5,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C21190",
+                "model": "0603WAF1001T5E",
+                "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+                "package": "0603",
+                "stock": 19337838,
+                "price": 0.0026,
+                "price_10": 0.002,
+                "library_type": "basic",
+                "preferred": false,
+                "category": "Resistors",
+                "subcategory": "Chip Resistor - Surface Mount",
+                "subcategory_id": 2980,
+                "mounting_type": "smd",
+                "specs": {
+                  "Resistance": "1kΩ",
+                  "Operating Temperature": "-55℃~+155℃",
+                  "Power(Watts)": "100mW",
+                  "Type": "Thick Film Resistor",
+                  "Voltage-Supply(Max)": "75V",
+                  "Tolerance": "±1%",
+                  "Temperature Coefficient": "±100ppm/℃"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 5,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C3016110",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C3016110\",\"model\":\"SCR0603F10M\",\"manufacturer\":\"VO\",\"package\":\"0603\",\"stock\":16,\"price\":0.0014,\"price_10\":0.0011,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Resistors\",\"subcategory\":\"Chip Resistor - Surface Mount\",\"subcategory_id\":2980,\"mounting_type\":\"smd\",\"specs\":{\"Resistance\":\"10MΩ\",\"Operating Temperature\":\"-55℃~+155℃\",\"Power(Watts)\":\"100mW\",\"Type\":\"Thick Film Resistor\",\"Voltage-Supply(Max)\":\"75V\",\"Tolerance\":\"±1%\",\"Temperature Coefficient\":\"±200ppm/℃\"}}],\"page\":1,\"per_page\":5,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C3016110",
+                "model": "SCR0603F10M",
+                "manufacturer": "VO",
+                "package": "0603",
+                "stock": 16,
+                "price": 0.0014,
+                "price_10": 0.0011,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Resistors",
+                "subcategory": "Chip Resistor - Surface Mount",
+                "subcategory_id": 2980,
+                "mounting_type": "smd",
+                "specs": {
+                  "Resistance": "10MΩ",
+                  "Operating Temperature": "-55℃~+155℃",
+                  "Power(Watts)": "100mW",
+                  "Type": "Thick Film Resistor",
+                  "Voltage-Supply(Max)": "75V",
+                  "Tolerance": "±1%",
+                  "Temperature Coefficient": "±200ppm/℃"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 5,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C22368212",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C22368212\",\"model\":\"YZT1069-06115-02025-01\",\"manufacturer\":\"Xinyangze\",\"package\":\"Plugin,P=2.54mm\",\"stock\":4760,\"price\":0.0634,\"price_10\":0.0501,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Connectors\",\"subcategory\":\"Pin Headers\",\"subcategory_id\":3127,\"mounting_type\":\"through_hole\",\"specs\":{\"Operating Temperature\":\"-25℃~+105℃\",\"Number of Rows\":\"1\",\"Insulation Height\":\"2.54mm\",\"Length of End Connection Pin\":\"3mm\",\"Contact Plating\":\"Gold\",\"Number of Pins\":\"2P\",\"Current Rating\":\"3A\",\"Pitch\":\"2.54mm\",\"Contact Material\":\"Copper alloy\",\"Pin Structure\":\"1x2P\",\"Mounting Type\":\"Through Hole\",\"Length of Mating Pin\":\"6mm\",\"Circluar Pins/Square Pins\":\"Square pin\"}}],\"page\":1,\"per_page\":5,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C22368212",
+                "model": "YZT1069-06115-02025-01",
+                "manufacturer": "Xinyangze",
+                "package": "Plugin,P=2.54mm",
+                "stock": 4760,
+                "price": 0.0634,
+                "price_10": 0.0501,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Connectors",
+                "subcategory": "Pin Headers",
+                "subcategory_id": 3127,
+                "mounting_type": "through_hole",
+                "specs": {
+                  "Operating Temperature": "-25℃~+105℃",
+                  "Number of Rows": "1",
+                  "Insulation Height": "2.54mm",
+                  "Length of End Connection Pin": "3mm",
+                  "Contact Plating": "Gold",
+                  "Number of Pins": "2P",
+                  "Current Rating": "3A",
+                  "Pitch": "2.54mm",
+                  "Contact Material": "Copper alloy",
+                  "Pin Structure": "1x2P",
+                  "Mounting Type": "Through Hole",
+                  "Length of Mating Pin": "6mm",
+                  "Circluar Pins/Square Pins": "Square pin"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 5,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C212745",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C212745\",\"model\":\"BAT54WS\",\"manufacturer\":\"(DIOTEC)\",\"package\":\"SOD-323\",\"stock\":0,\"price\":0.0364,\"price_10\":0.0287,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Diodes\",\"subcategory\":\"Schottky Diodes\",\"subcategory_id\":2949,\"mounting_type\":\"smd\",\"specs\":{\"Voltage - Forward(Vf@If)\":\"800mV@100mA\",\"Non-Repetitive Peak Forward Surge Current\":\"600mA\",\"Voltage - DC Reverse(Vr)\":\"30V\",\"Operating Junction Temperature Range\":\"-55℃~+150℃\",\"Diode Configuration\":\"1 Independent\",\"Current - Rectified\":\"200mA\",\"Reverse Leakage Current (Ir)\":\"2uA@25V\"}}],\"page\":1,\"per_page\":5,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C212745",
+                "model": "BAT54WS",
+                "manufacturer": "(DIOTEC)",
+                "package": "SOD-323",
+                "stock": 0,
+                "price": 0.0364,
+                "price_10": 0.0287,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Diodes",
+                "subcategory": "Schottky Diodes",
+                "subcategory_id": 2949,
+                "mounting_type": "smd",
+                "specs": {
+                  "Voltage - Forward(Vf@If)": "800mV@100mA",
+                  "Non-Repetitive Peak Forward Surge Current": "600mA",
+                  "Voltage - DC Reverse(Vr)": "30V",
+                  "Operating Junction Temperature Range": "-55℃~+150℃",
+                  "Diode Configuration": "1 Independent",
+                  "Current - Rectified": "200mA",
+                  "Reverse Leakage Current (Ir)": "2uA@25V"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 5,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C54119025",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C54119025\",\"model\":\"CSA0603C0G103J500JT\",\"manufacturer\":\"HRE\",\"package\":\"0603\",\"stock\":2,\"price\":0.0243,\"price_10\":0.0191,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Capacitors\",\"subcategory\":\"Multilayer Ceramic Capacitors MLCC - SMD/SMT\",\"subcategory_id\":2929,\"mounting_type\":\"smd\",\"specs\":{\"Voltage Rating\":\"50V\",\"Tolerance\":\"±5%\",\"Capacitance\":\"10nF\",\"Temperature Coefficient\":\"C0G\"}}],\"page\":1,\"per_page\":3,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C54119025",
+                "model": "CSA0603C0G103J500JT",
+                "manufacturer": "HRE",
+                "package": "0603",
+                "stock": 2,
+                "price": 0.0243,
+                "price_10": 0.0191,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Capacitors",
+                "subcategory": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+                "subcategory_id": 2929,
+                "mounting_type": "smd",
+                "specs": {
+                  "Voltage Rating": "50V",
+                  "Tolerance": "±5%",
+                  "Capacitance": "10nF",
+                  "Temperature Coefficient": "C0G"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 3,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C49326679",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C49326679\",\"model\":\"0805X5R106K100NT\",\"manufacturer\":\"AIDE CAPACITOR\",\"package\":\"0805\",\"stock\":6,\"price\":0.0121,\"price_10\":0.0095,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Capacitors\",\"subcategory\":\"Multilayer Ceramic Capacitors MLCC - SMD/SMT\",\"subcategory_id\":2929,\"mounting_type\":\"smd\",\"specs\":{\"Voltage Rating\":\"10V\",\"Tolerance\":\"±10%\",\"Capacitance\":\"10uF\",\"Temperature Coefficient\":\"X5R\"}}],\"page\":1,\"per_page\":3,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C49326679",
+                "model": "0805X5R106K100NT",
+                "manufacturer": "AIDE CAPACITOR",
+                "package": "0805",
+                "stock": 6,
+                "price": 0.0121,
+                "price_10": 0.0095,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Capacitors",
+                "subcategory": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+                "subcategory_id": 2929,
+                "mounting_type": "smd",
+                "specs": {
+                  "Voltage Rating": "10V",
+                  "Tolerance": "±10%",
+                  "Capacitance": "10uF",
+                  "Temperature Coefficient": "X5R"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 3,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C3016388",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C3016388\",\"model\":\"SCR0603F100K\",\"manufacturer\":\"VO\",\"package\":\"0603\",\"stock\":4,\"price\":0.0011,\"price_10\":0.0008,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Resistors\",\"subcategory\":\"Chip Resistor - Surface Mount\",\"subcategory_id\":2980,\"mounting_type\":\"smd\",\"specs\":{\"Resistance\":\"100kΩ\",\"Operating Temperature\":\"-55℃~+155℃\",\"Power(Watts)\":\"100mW\",\"Type\":\"Thick Film Resistor\",\"Voltage-Supply(Max)\":\"75V\",\"Tolerance\":\"±1%\",\"Temperature Coefficient\":\"±100ppm/℃\"}}],\"page\":1,\"per_page\":3,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C3016388",
+                "model": "SCR0603F100K",
+                "manufacturer": "VO",
+                "package": "0603",
+                "stock": 4,
+                "price": 0.0011,
+                "price_10": 0.0008,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Resistors",
+                "subcategory": "Chip Resistor - Surface Mount",
+                "subcategory_id": 2980,
+                "mounting_type": "smd",
+                "specs": {
+                  "Resistance": "100kΩ",
+                  "Operating Temperature": "-55℃~+155℃",
+                  "Power(Watts)": "100mW",
+                  "Type": "Thick Film Resistor",
+                  "Voltage-Supply(Max)": "75V",
+                  "Tolerance": "±1%",
+                  "Temperature Coefficient": "±100ppm/℃"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 3,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "query": "C24328",
+      "response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"results\":[{\"lcsc\":\"C24328\",\"model\":\"2.54mm,2×16Dual Row Pin Header\",\"manufacturer\":\"BOOMELE(Boom Precision Elec)\",\"package\":\"Plugin,P=2.54mm\",\"stock\":0,\"price\":0.1584,\"price_10\":0.1248,\"library_type\":\"extended\",\"preferred\":false,\"category\":\"Connectors\",\"subcategory\":\"Pin Headers\",\"subcategory_id\":3127,\"mounting_type\":\"through_hole\",\"specs\":{\"Operating Temperature\":\"-25℃~+85℃\",\"Number of Rows\":\"2\",\"Voltage Rating (Max)\":\"250V\",\"Insulation Height\":\"2.5mm\",\"Length of End Connection Pin\":\"3mm\",\"Color\":\"Black\",\"Current Rating\":\"3A\",\"Row Spacing\":\"2.54mm\",\"Mounting Type\":\"Through Hole\",\"Contact Plating\":\"-\",\"Number of Pins\":\"32P\",\"Pitch\":\"2.54mm\",\"Contact Material\":\"-\",\"Pin Structure\":\"2x16P\",\"Length of Mating Pin\":\"5.7mm\",\"Circluar Pins/Square Pins\":\"Square pin\"}}],\"page\":1,\"per_page\":3,\"total\":1,\"total_pages\":1,\"has_more\":false}"
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "lcsc": "C24328",
+                "model": "2.54mm,2×16Dual Row Pin Header",
+                "manufacturer": "BOOMELE(Boom Precision Elec)",
+                "package": "Plugin,P=2.54mm",
+                "stock": 0,
+                "price": 0.1584,
+                "price_10": 0.1248,
+                "library_type": "extended",
+                "preferred": false,
+                "category": "Connectors",
+                "subcategory": "Pin Headers",
+                "subcategory_id": 3127,
+                "mounting_type": "through_hole",
+                "specs": {
+                  "Operating Temperature": "-25℃~+85℃",
+                  "Number of Rows": "2",
+                  "Voltage Rating (Max)": "250V",
+                  "Insulation Height": "2.5mm",
+                  "Length of End Connection Pin": "3mm",
+                  "Color": "Black",
+                  "Current Rating": "3A",
+                  "Row Spacing": "2.54mm",
+                  "Mounting Type": "Through Hole",
+                  "Contact Plating": "-",
+                  "Number of Pins": "32P",
+                  "Pitch": "2.54mm",
+                  "Contact Material": "-",
+                  "Pin Structure": "2x16P",
+                  "Length of Mating Pin": "5.7mm",
+                  "Circluar Pins/Square Pins": "Square pin"
+                }
+              }
+            ],
+            "page": 1,
+            "per_page": 3,
+            "total": 1,
+            "total_pages": 1,
+            "has_more": false
+          },
+          "isError": false
+        }
+      }
+    }
+  ]
+}

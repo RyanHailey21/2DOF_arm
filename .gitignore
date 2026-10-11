@@ -5,3 +5,7 @@ tmp/
 *.FCStd1
 *.FCStd2
 .venv/
+
+node_modules/
+output/bom-linking/
+downloaded_files/

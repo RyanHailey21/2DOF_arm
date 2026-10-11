@@ -1,0 +1,115 @@
+from pathlib import Path
+import csv,json,shutil,hashlib,zipfile
+ROOT=Path(__file__).resolve().parent
+EDA=Path(r'C:\Users\ryanh\Desktop\neuromorphic_IR_sensor')
+OUT=EDA/'fabrication/receiver-optics-R2'
+FIX=ROOT/'output/optics_bench'
+DEST=OUT/'OpticalFixture'
+DEST.mkdir(exist_ok=True)
+selected=['ReceiverOpticsBench.FCStd','ReceiverOpticsBench.step','ReceiverPopulatedAssembly.FCStd',
+          'populated-assembly.png','preview.png','ASSEMBLY.txt','verification.json','pcba_clearance.json',
+          'bom.json','measurement_template.csv','LensCushion.dxf','PURCHASING.txt','Hardware-Purchasing.csv']
+for n in selected:shutil.copy2(FIX/n,DEST/n)
+shutil.copytree(FIX/'stl',DEST/'stl',dirs_exist_ok=True)
+shutil.copy2(ROOT/'optics_bench.py',DEST/'optics_bench.py')
+(DEST/'OpenReceiver.FCMacro').write_text('''import os,sys
+from PySide import QtGui
+path=QtGui.QFileDialog.getOpenFileName(None,'Select ReceiverOpticsBench.FCStd','','FreeCAD (*.FCStd)')[0]
+if path:
+    folder=os.path.dirname(path)
+    if folder not in sys.path:sys.path.insert(0,folder)
+    import optics_bench
+    doc=next((d for d in App.listDocuments().values() if os.path.normcase(d.FileName)==os.path.normcase(path)),None)
+    if doc is None:doc=App.openDocument(path)
+    App.setActiveDocument(doc.Name)
+    optics_bench.Parameters(doc.OpticalParameters)
+    doc.OpticalParameters.Proxy.place(doc.OpticalParameters)
+    doc.recompute()
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+''',encoding='utf-8')
+p=DEST/'ASSEMBLY.txt'
+p.write_text(p.read_text().replace('../../OpenOpticsBench.FCMacro','OpenReceiver.FCMacro (choose the adjacent ReceiverOpticsBench.FCStd)').replace('../../optics_bench.py','optics_bench.py'),encoding='utf-8')
+hardware=[
+    (4,'M3 threaded rod','70 mm cut length; deburred'),
+    (16,'M3 hex nut','5.5 AF x 2.4 mm'),
+    (16,'M3 washer','7 OD x 3.2 ID x 0.5 mm'),
+    (3,'M2 socket screw','M2 x 16 under-head length'),
+    (3,'M2 hex nut','4 AF x 1.6 mm'),
+    (6,'M2 washer','5 OD x 2.2 ID x 0.3 mm'),
+    (1,'Lens','Edmund Optics 48-795; 50 mm diameter PCX; flat face toward receiver'),
+    (3,'Lens cushion','Cut 2 x 5 mm from McMaster 86235K62 ultra-soft silicone foam; 1/16 inch free thickness; see DXF and preload acceptance'),
+    (1,'Receiver PCBA','R1 tabbed outline; 1.6 mm PCB; see electrical BOM'),
+    (1,'BenchFrame','Print supplied STL'),(1,'LowerShroud','Print supplied STL'),
+    (1,'LensCarrier','Print supplied STL'),(1,'UpperShroud','Print supplied inverted STL'),
+    (1,'LensRetainer','Print supplied STL'),(4,'PCBSpacer','Print four instances; 8 mm height')]
+if (FIX/'Hardware-BOM-portable.csv').exists():
+    shutil.copy2(FIX/'Hardware-BOM-portable.csv',DEST/'Hardware-BOM.csv')
+else:
+    with (DEST/'Hardware-BOM.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        w=csv.writer(f);w.writerow(['Quantity','Part','Specification']);w.writerows(hardware)
+    shutil.copy2(DEST/'Hardware-BOM.csv',FIX/'Hardware-BOM.csv')
+review=OUT/'REVIEW_NOTES.txt'
+review.write_text('''R1 PCB / R2 fixture digital review details
+The actual exported silkscreen and bottom paste were rendered independently.
+There are 819 bottom SMD pads and 819 paste objects; each pad center falls
+within an aperture bounding envelope. This is not stencil-process qualification.
+The Gerber parser identified two copper, two mask, two silk, one bottom paste
+and one outline layer plus PTH and NPTH. The missing top paste is intentional.
+Parser warnings concerned post-header G90 placement and filename guessing;
+the explicit parsed layer set and all drill coordinates were separately checked.
+Do not use a monochrome composite renderer as proof that silk is missing.
+Layer-*.png files show separate exported layers; bottom layers use top-coordinate
+view rather than a mirrored component-side assembly view.
+
+Critical footprint readback: BPW34 5.08 mm pitch / 1.00 mm finished drill;
+J1 2.54 mm pitch / 1.05 mm drill; J2 2.54 mm pitch / 1.10 mm drill.
+BPW34 drawing specifies 5.1 +/-0.2 mm lead pitch and identifies the cathode.
+SOT-23-5 nominal 0.95 mm pin pitch and SOIC-8 nominal 1.27 mm pin pitch agree
+with native pads. BAT54WS selected part is Diotec SOD-323F, not SOT-23.
+Part-specific orientation instructions are in BUILD_README.txt.
+
+The fixed/moving shrouds, lens clamp and rod hardware were checked in FreeCAD.
+PCBA collision screening ignores bounding overlap <=0.02 mm and common solid
+volume <=0.02 mm3 to avoid STEP tessellation/rounding contact artifacts.
+Library STEP models are nominal. Cables, solder fillets, lead trimming, print
+warp and compressible foam are first-article inspection items.
+The optical behavioral screen is not a measured transfer function. In particular,
+real vignetting, diode-window geometry, ambient light, analog tolerances and
+emitter aiming may change steering. No arm payload or stopping behavior is
+qualified by this manufacturing package.
+''',encoding='utf-8')
+# Keep the full-system release status intact; record the explicitly scoped package.
+statuspath=EDA/'design/WORK_STATUS.json';status=json.loads(statuspath.read_text())
+status['production']['receiver_optics_first_article']={
+    'state':'MECHANICAL_SOURCING_DEFINED_PCB_PROCUREMENT_HOLD','scope':['receiver_pcba','separate_optical_bench'],
+    'package':'fabrication/Receiver-Optics-R2-FirstArticle.zip',
+    'readme':'fabrication/receiver-optics-R2/BUILD_README.txt',
+    'settled_DRC_findings':0,'production_qualified':False,'purchased':False,
+    'remaining':'Approve and synchronize PCB alternatives before assembly order; supplier CAM/assembly setup; physical first-article electrical, optical and fit acceptance'}
+status['optics']['bench_prototype']['state']='R2_CUSHION_FIXTURE_NOT_BENCH_VALIDATED'
+statuspath.write_text(json.dumps(status,indent=2)+'\n',encoding='utf-8')
+reqpath=EDA/'hardware/production/requirements.json';req=json.loads(reqpath.read_text())
+req['target'].update(geometry='Arm approaches an emitter target; not fixed-plane localization',
+    maximum_optical_distance_m=.3,range_status='100-300 mm candidate bench-screen range, not a guaranteed requirement',
+    accuracy='No numerical accuracy requirement; verify steering experimentally')
+req['current_manufacturing_scope']=['receiver_pcba','separate_optical_bench']
+reqpath.write_text(json.dumps(req,indent=2)+'\n',encoding='utf-8')
+# Portable, verified inputs and immutable file hashes for this package.
+shutil.copy2(ROOT/'prepare_receiver_package.py',OUT/'capture-packaging-script.py.txt')
+shutil.copy2(ROOT/'finalize_receiver_package.py',OUT/'finalization-script.py.txt')
+shutil.copy2(ROOT/'update_receiver_sourcing.py',OUT/'sourcing-packaging-script.py.txt')
+manifest={str(p.relative_to(OUT)).replace('\\','/'):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+          for p in sorted(OUT.rglob('*')) if p.is_file() and p.name!='SHA256-manifest.json'}
+(OUT/'SHA256-manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+archive=EDA/'fabrication/Receiver-Optics-R2-FirstArticle.zip'
+with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+    for p in sorted(OUT.rglob('*')):
+        if p.is_file():z.write(p,p.relative_to(OUT))
+with zipfile.ZipFile(FIX/'OpticsBench_PrintPack.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for p in sorted(DEST.rglob('*')):
+        if p.is_file():z.write(p,p.relative_to(DEST))
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    for name,item in manifest.items():assert hashlib.sha256(z.read(name)).hexdigest()==item['sha256']
+print(archive,archive.stat().st_size,'bytes;',len(manifest),'hashed files')

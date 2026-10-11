@@ -125,9 +125,19 @@
     "kind": "Printed"
   },
   {
-    "name": "LensGasket",
-    "label": "Soft lens rim gasket | compressed fit envelope, not print",
-    "kind": "Purchased"
+    "name": "LensCushion1",
+    "label": "Cut | 2 x 5 mm silicone foam pad, McMaster 86235K62, 1/16 inch free thickness",
+    "kind": "Cut from purchased sheet"
+  },
+  {
+    "name": "LensCushion2",
+    "label": "Cut | 2 x 5 mm silicone foam pad, McMaster 86235K62, 1/16 inch free thickness001",
+    "kind": "Cut from purchased sheet"
+  },
+  {
+    "name": "LensCushion3",
+    "label": "Cut | 2 x 5 mm silicone foam pad, McMaster 86235K62, 1/16 inch free thickness002",
+    "kind": "Cut from purchased sheet"
   },
   {
     "name": "Rod1",
@@ -331,12 +341,12 @@
   },
   {
     "name": "RetainerScrew1",
-    "label": "M2 x 14 socket screw | thread/drive simplified",
+    "label": "M2 x 16 socket screw | thread/drive simplified",
     "kind": "Purchased"
   },
   {
     "name": "RetainerTopWasher1",
-    "label": "M2 washer 5 OD x 0.4",
+    "label": "M2 washer 5 OD x 0.3",
     "kind": "Purchased"
   },
   {
@@ -351,7 +361,7 @@
   },
   {
     "name": "RetainerScrew2",
-    "label": "M2 x 14 socket screw | thread/drive simplified001",
+    "label": "M2 x 16 socket screw | thread/drive simplified001",
     "kind": "Purchased"
   },
   {
@@ -371,7 +381,7 @@
   },
   {
     "name": "RetainerScrew3",
-    "label": "M2 x 14 socket screw | thread/drive simplified002",
+    "label": "M2 x 16 socket screw | thread/drive simplified002",
     "kind": "Purchased"
   },
   {

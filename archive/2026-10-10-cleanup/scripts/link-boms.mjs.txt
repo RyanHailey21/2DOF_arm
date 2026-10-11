@@ -1,0 +1,58 @@
+import fs from 'node:fs/promises';
+import {Workbook} from '@oai/artifact-tool';
+const fix='C:/Users/ryanh/2DOF_arm/output/optics_bench';
+const out='C:/Users/ryanh/Desktop/neuromorphic_IR_sensor/fabrication/receiver-optics-R2';
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+async function load(path,name){const w=await Workbook.fromCSV((await fs.readFile(path,'utf8')).replace(/^\ufeff/,''),{sheetName:name});return [w,w.worksheets.getItemAt(0)];}
+const [w,s]=await load(fix+'/Hardware-Purchasing.csv','Hardware');
+const old=s.getUsedRange().values.map(r=>r.slice(0,8));
+const headers=[...old[0],'Alternative URL','Purchase group','Checked date','Prime eligibility'];
+const rows=old.slice(1).filter(r=>r[0]).map(r=>{
+ const a=[...r,'','','2026-10-10','Confirm in signed-in Amazon account'];
+ a[8]=r[6];
+ const fallback={'M3 rod':'https://www.mcmaster.com/product/94185A578/','M3 nut':'https://www.mcmaster.com/90592A009/','M3 washer':'https://www.olander.com/items/.3NFLWS','M2 screw':'https://accu-components.com/us/metric-cap-head-screws/3047-SSC-M2-16-A4','M2 nut':'https://www.mcmaster.com/90592A004/','M2 washer':'https://www.olander.com/items/.2NFLWS'};
+ if(fallback[r[0]])a[8]=fallback[r[0]];
+ if(['M3 nut','M3 washer','M2 screw','M2 nut','M2 washer'].includes(r[0])){
+  a[3]='Amazon / MCMASKE';a[4]='B0BG25MV8J';a[5]='Shared kit: buy ONE total for all KIT-01 rows';a[6]='https://www.amazon.com/dp/B0BG25MV8J';
+  a[7]='Listing specifies DIN912/DIN934/DIN125; includes 20 M2x16 screws and 100 each M2/M3 nuts and washers; $19.99 per shared kit at check; Amazon connector labels link affiliate';a[9]='KIT-01';
+ } else if(r[0]==='M3 rod'){
+  a[3]='Amazon / uxcell';a[4]='B0FGXDPL6L';a[5]='ONE pack of two 300 mm rods';a[6]='https://www.amazon.com/dp/B0FGXDPL6L';a[7]='Listing agrees on M3x0.5, 300 mm, 304 stainless; $5.75 per pack at check. Cut four 70 mm rods from one stock rod; second spare. Included nuts/washers not counted; Amazon connector labels link affiliate';a[9]='ROD-01';
+ } else {a[9]=r[0]==='Lens'?'LENS-01':'FOAM-01';a[11]='Not Amazon';}
+ return a;
+});
+s.getRange('A1:L9').values=[headers,...rows];w.recalculate();
+if(rows.length!==8||rows.filter(r=>r[9]==='KIT-01').length!==5)throw Error('Hardware count');
+await fs.writeFile(fix+'/Hardware-Purchasing.csv',csv(s.getRange('A1:L9').values));
+await fs.copyFile(fix+'/Hardware-Purchasing.csv',out+'/Hardware-Purchasing.csv');
+const [b,bs]=await load(fix+'/Hardware-BOM.csv','BOM');
+const mapping={'M3 threaded rod':'M3 rod','M3 hex nut':'M3 nut','M3 washer':'M3 washer','M2 socket screw':'M2 screw','M2 hex nut':'M2 nut','M2 washer':'M2 washer','Lens':'Lens','Lens cushion':'Foam cushions'};
+const original=bs.getUsedRange().values.filter(r=>r[0]);
+const linked=original.slice(1).map(r=>{
+ const p=rows.find(x=>x[0]===mapping[r[1]]);
+ if(p)return [...r.slice(0,3),p[3],p[4],p[5],p[6],p[9],p[8]];
+ return [...r.slice(0,3),'Make locally','',r[1]==='Receiver PCBA'?'Fabricate/assemble per receiver package':'Print supplied STL',r[1]==='Receiver PCBA'?'../BOM-purchasing.csv':`stl/${r[1]==='PCBSpacer'?'PCBSpacer1':r[1]}.stl`,'',''];
+});
+bs.getRange('A1:I16').values=[[...original[0].slice(0,3),'Supplier / route','SKU','Buy or make quantity','Product / file link','Purchase group','Alternative product URL'],...linked];b.recalculate();
+await fs.writeFile(fix+'/Hardware-BOM.csv',csv(bs.getRange('A1:I16').values));
+const hb=bs.getRange('A1:I16').values.map(r=>[...r]);hb.find(r=>r[1]==='Receiver PCBA')[6]='BOM-purchasing.csv';
+await fs.writeFile(fix+'/Hardware-BOM.csv',csv(hb));
+await fs.writeFile(fix+'/Hardware-BOM-portable.csv',csv(bs.getRange('A1:I16').values));
+const [e,es]=await load(out+'/BOM-assembly.csv','Electronics');
+const native=es.getUsedRange().values.filter(r=>r[0]);
+const [a,as]=await load(out+'/Electronics-Sourcing.csv','Sources');
+const sources=new Map(as.getUsedRange().values.slice(1).filter(r=>r[0]).map(r=>[r[0],r]));
+const evidence=JSON.parse(await fs.readFile(fix+'/PCBParts-stock-check.json','utf8'));
+const stock=new Map(evidence.queries.map(q=>[q.query,q.response.value.structuredContent.results.find(r=>r.lcsc===q.query)?.stock]));
+const body=native.slice(1).map(r=>{
+ const sr=sources.get(r[3]);const n=stock.get(r[3]);
+ const sufficient=n!==undefined&&n>=Number(r[5]);
+ const status=n===undefined?'Original part: see supplier for stock':n===0?'Original part: zero JLCPCB stock':n<Number(r[5])?'Original part: insufficient JLCPCB stock':n<Number(r[5])*2?'Original part: low stock; assembly attrition may exceed available quantity':'Original part: JLCPCB stock exceeds installed quantity';
+ return [...r.slice(0,5),Number(r[5]),`https://www.lcsc.com/product-detail/${r[3]}.html`,n??'',status,
+ sr[4]===r[4]?'':sr[4],sr[4]===r[4]?'':sr[6],sr[4]===r[4]?'No substitution':sufficient?'Optional candidate; not released':'Candidate only; compatibility/native BOM update required','2026-10-10'];
+});
+es.getRange('A1:M17').values=[[...native[0],'Original product URL','JLCPCB live stock','Original availability','Alternate candidate MPN','Alternate product URL','Substitution status','Checked date'],...body];
+e.recalculate();
+if(body.length!==16||body.reduce((sum,r)=>sum+r[5],0)!==330)throw Error('PCB quantity mismatch');
+await fs.writeFile(out+'/BOM-purchasing.csv',csv(es.getRange('A1:M17').values));
+await fs.copyFile(out+'/BOM-purchasing.csv',fix+'/BOM-purchasing.csv');
+console.log('Verified 8 mechanical purchasing rows, one shared fastener kit, and 16 linked PCB BOM rows / 330 components.');

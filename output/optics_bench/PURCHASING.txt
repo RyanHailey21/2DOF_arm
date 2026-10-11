@@ -1,0 +1,76 @@
+SELECTED LENS UPDATE -- 2026-10-10
+The user selected Eisco PH0532CCV / Amazon B0FKHMTNPM for the affordable prototype.
+Product: https://www.amazon.com/dp/B0FKHMTNPM
+Manufacturer: https://www.eiscolabs.com/products/ph0532ccv
+Amazon search listed $12.99; stock, delivered price and Prime are unverified.
+The Amazon connector labels the link affiliate. No order has been placed.
+Nominal diameter 50 mm, focal length 50 mm, plano-convex optical glass.
+
+The existing R2 CAD, STEP and STL retention geometry still represents Edmund
+48-795, NOT a measured Eisco lens. Saved collision/contact checks cover that
+reference geometry only. Do not use those reports as evidence of Eisco fit.
+Print the base, spacers and shroud fit samples now. Defer the final LensCarrier
+and LensRetainer until the actual Eisco diameter, center thickness, edge thickness
+and rim profile are measured. Then adjust/recheck the seat, pads and hard stop.
+Do not force the lens into the existing clamp or assume its 12 mm reference
+center thickness applies. Foam-pad preload also depends on the measured rim.
+Test the actual 940 nm emitter/receiver response and tune spacing on the bench.
+The previous Edmund lens remains a documented fallback, not the selected buy.
+
+AMAZON PURCHASING UPDATE -- 2026-10-10
+Buy ONE MCMASKE kit B0BG25MV8J for ALL five KIT-01 rows ($19.99 listed).
+Buy ONE uxcell two-rod pack B0FGXDPL6L ($5.75 listed). Cut four 70 mm rods
+from one 300 mm rod; the second is spare. Combined listed price $25.74,
+excluding tax/shipping. Prime eligibility and delivery require your account.
+Amazon MCP identifies its links as affiliate links. No purchase made.
+Hardware-BOM.csv now links purchases and print files. Hardware-Purchasing.csv
+includes supplier alternatives. BOM-purchasing.csv links the PCB parts and
+candidate alternatives without changing the authoritative assembly BOM.
+
+R2 FIXTURE BUY / MAKE PLAN -- checked 2026-10-10 America/Chicago
+Scope: separate receiver optical bench, not the whole arm.
+Hardware-Purchasing.csv gives installed quantities, exact catalog identifiers,
+purchase units, dimensions and links. Catalog existence is verified; stock is
+not reserved and a delivery date has not been confirmed. Nothing was ordered.
+McMaster MCP supplied product/search links, but its detail tool omitted size
+fields. Dimensions were cross-checked against catalog tables and suppliers:
+https://www.mcmaster.com/products/98676A116/ (DIN 934 M2/M3 nut table)
+https://www.mcmaster.com/products/plates/material~silicone-foam/ (86235K62 sheet)
+The nut table URL contains another SKU; use the exact M2/M3 rows in the CSV.
+
+MAKE: print BenchFrame, LowerShroud, LensCarrier, UpperShroud, LensRetainer,
+and four PCBSpacer instances. Use supplied nine STL files and ASSEMBLY.txt.
+Cut four rods from purchased threaded stock; thread a nut onto the stock before
+cutting, deburr, then remove the nut to clean the thread. Check all nuts travel.
+Cut three rectangular foam pads; the earlier narrow ring is obsolete for R2.
+Do not combine an R1 ring/carrier with this R2 cushion design.
+BUY: glass lens, threaded stock, nuts, washers, screws and foam sheet.
+No bearings are needed in this manually adjusted, locked optical fixture.
+MAKE BY PCB FABRICATION: use the supplied receiver Gerbers/drills and assembly
+files; PCB procurement remains subject to the separate electronics sourcing
+audit. Printing a PCB or lens with an ordinary FDM printer is not a substitute.
+
+TOOLS / CONSUMABLES: FDM printer, opaque PETG, caliper, fine hacksaw or suitable
+rod cutoff tool, small file, 5.5 mm and 4 mm nut drivers/wrenches, 1.5 mm hex key,
+2.2/3.4 mm drills for hole cleanup, sharp knife, ruler and cutting mat. Handle
+optics with clean lens tissue; clean print/cutting debris before inserting glass.
+Hand assembly needs fine soldering/reflow tools, flux and cleaning materials;
+alternatively have a PCB assembler populate the supplied mixed SMD/TH design.
+Bench acceptance also requires a regulated 3.3 V current-limited supply, meter,
+oscilloscope/capture hardware and the existing 2 kHz IR emitter.
+
+BENCH LEADS: one Adafruit 266 pack (40 female/female 2.54 mm jumpers, 150 mm).
+Newark 42X1200 displayed 137 packs in stock:
+https://www.newark.com/adafruit/266/premium-female-female-jumper-wires/dp/42X1200
+Use 16 signal leads plus 16 ground leads at J1 and two leads at J2; six spares.
+Label both ends, pair each signal with its adjacent ground, and secure slack
+to the frame without loading header pins. Keep this short harness on the bench.
+J1 odd pins 1..31 = SPIKE_00_N..SPIKE_15_N; even pins = GND.
+J2 pin 1 = +3.3 V; pin 2 = GND. Confirm continuity/polarity before power.
+The supply/instrument end must match the user's equipment. Tang Nano pin
+assignment, motor wiring and a moving-arm cable harness are not released here.
+
+CHECKS: 80 valid solids; contacts/interference passed at nine gap/height
+combinations; nine watertight print meshes; native populated-PCBA clearance
+screen passed three bounding/nominal settings. Foam force, print fit and
+optical response still require a first physical article.

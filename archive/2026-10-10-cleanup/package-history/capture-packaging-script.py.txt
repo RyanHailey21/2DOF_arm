@@ -1,0 +1,80 @@
+"""Package captured native exports; never edits the EasyEDA project."""
+from pathlib import Path
+import csv, io, json, re, shutil, zipfile, hashlib, collections
+
+ROOT = Path(__file__).resolve().parent
+EDA = Path(r'C:\Users\ryanh\Desktop\neuromorphic_IR_sensor')
+TMP = Path(r'C:\Users\ryanh\AppData\Local\Temp\easyeda-copilot-mcp\responses')
+OUT = EDA / 'fabrication/receiver-optics-R1'
+OUT.mkdir(parents=True, exist_ok=True)
+def rows(name):
+    raw=(TMP/name).read_bytes()
+    return list(csv.DictReader(io.StringIO(raw.decode('utf-16' if raw.startswith(b'\xff\xfe') else 'utf-8-sig')), delimiter='\t'))
+def writecsv(path, data, fields=None):
+    with path.open('w', newline='', encoding='utf-8-sig') as f:
+        w=csv.DictWriter(f, fieldnames=fields or list(data[0])); w.writeheader();w.writerows(data)
+def savejson(path,data):path.write_text(json.dumps(data,indent=2),encoding='utf-8')
+bom=rows('b4413ce2-ece6-4cb2-8d39-3047a3a8f91f.bin')
+cpl=rows('4fbb41ec-08fb-40b3-9af8-8b5d54d9332d.bin')
+components=json.loads((TMP/'4c3f23a5-5d17-495d-a180-ab3421978f77.json').read_text())['result']
+critical=json.loads((TMP/'aad86fdc-325e-4ace-93dd-7bd0f5ac3e89.json').read_text())['result']
+snapshot=json.loads((EDA/'evidence/runs/pcbflow/20261011-021817-c4b6a33d54d9/000-snapshot.json').read_text())
+refs=[r for row in bom for r in row['Designator'].split(',')]
+assert len(refs)==len(set(refs))==330
+assert set(refs)=={x['Designator'] for x in cpl}=={x['ref'] for x in components}
+assert all(int(x['Quantity'])==len(x['Designator'].split(',')) for x in bom)
+lookup={x['ref']:x for x in components}
+for row in cpl:
+    c=lookup[row['Designator']]
+    assert abs(float(row['Mid X'].removesuffix('mm'))-c['x']*.0254)<.002
+    assert abs(float(row['Mid Y'].removesuffix('mm'))-c['y']*.0254)<.002
+    assert float(row['Rotation'])==c['rotation']
+    assert row['Layer']=={1:'T',2:'B'}[c['layer']]
+writecsv(OUT/'BOM-native.csv',bom)
+writecsv(OUT/'CPL-all-native-coordinates.csv',cpl)
+smd=[x for x in cpl if x['SMD']=='Yes']
+th=[x for x in cpl if x['SMD']!='Yes']
+assert len(smd)==312 and len(th)==18
+writecsv(OUT/'CPL-SMD.csv',[{'Designator':x['Designator'],'Mid X':x['Mid X'],'Mid Y':x['Mid Y'],'Layer':{'B':'Bottom','T':'Top'}[x['Layer']],'Rotation':x['Rotation']} for x in smd])
+writecsv(OUT/'Through-hole-assembly.csv',th)
+writecsv(OUT/'BOM-assembly.csv',[{'Comment':x['Value'] or x['Manufacturer Part'],'Designator':x['Designator'],'Footprint':x['Footprint'],'LCSC Part #':x['Supplier Part'],'Manufacturer Part':x['Manufacturer Part'],'Quantity':x['Quantity']} for x in bom])
+writecsv(OUT/'Pad-net-assembly-reference.csv',[{'Designator':p['ref'],'Pin':p['number'],'Net':p['net'],'X mm':round(p['x']*.0254,4),'Y mm':round(p['y']*.0254,4)} for p in snapshot['pads']])
+savejson(OUT/'critical-footprint-readback.json',critical)
+savejson(OUT/'component-model-readback.json',components)
+native=TMP/'f46821e1-e329-4a9f-be92-8efe7feabea5.bin'
+shutil.copy2(native,OUT/'Native-export-reference.zip')
+z=zipfile.ZipFile(native)
+names=[n for n in z.namelist() if n.endswith(('.GTL','.GBL','.GTO','.GBO','.GTS','.GBS','.GBP','.GKO')) or n in ['Drill_PTH_Through.DRL','Drill_NPTH_Through.DRL']]
+with zipfile.ZipFile(OUT/'Receiver-R1-Gerbers.zip','w',zipfile.ZIP_DEFLATED) as w:
+    for n in names:w.writestr(n,z.read(n))
+def drills(name):
+    tools={};points=[];tool=None
+    for line in z.read(name).decode().splitlines():
+        m=re.fullmatch(r'(T\d+)C([\d.]+)',line)
+        if m:tools[m[1]]=float(m[2]);continue
+        if re.fullmatch(r'T\d+',line):tool=line;continue
+        m=re.fullmatch(r'X(-?[\d.]+)Y(-?[\d.]+)',line)
+        if m:points.append((round(float(m[1]),4),round(float(m[2]),4),tools[tool]))
+    return points
+npth=drills('Drill_NPTH_Through.DRL');pth=drills('Drill_PTH_Through.DRL');vias=drills('Drill_PTH_Through_Via.DRL')
+assert {(x,y) for x,y,d in npth}=={(-49,38),(49,38),(-49,-38),(49,-38)}
+assert all(abs(d-3.2)<.00001 for x,y,d in npth)
+assert set(vias)<=set(pth)
+assert len(pth)==528 and len(vias)==462
+assert collections.Counter(round(d,2) for x,y,d in pth if d>.9)=={1.0:32,1.05:32,1.1:2}
+for p in snapshot['pads']:
+    if p['ref'] in {x['Designator'] for x in th}:
+        assert min(((x-p['x']*.0254)**2+(y-p['y']*.0254)**2)**.5 for x,y,d in pth if d>.9)<.003
+report={'scope':'Receiver PCB and separate adjustable optics bench; first-article build package',
+        'production_qualified':False,'components':330,'SMD_bottom':312,'through_hole_top':18,
+        'bom_cpl_live_placement_match':True,'pin_net_records':len(snapshot['pads']),
+        'settled_native_DRC_findings':0,'journal':'evidence/runs/pcbflow/20261011-021817-c4b6a33d54d9',
+        'NPTH':npth,'PTH_total':len(pth),'via_count':len(vias),'all_components_have_linked_models':all(x['model'] for x in components),
+        'drill_packaging':'Combined PTH includes vias; duplicate via-only drill excluded from fabrication zip',
+        'physical_validation_pending':['Printed fit and gasket preload','Actual lens/detector spacing and optical steering','Real analog response and ambient tolerance','Supplier CAM and assembly rotation confirmation']}
+savejson(OUT/'verification.json',report)
+for name in ['receiver_mounting_labels.png']:
+    shutil.copy2(EDA/'design/exports'/name,OUT/name)
+shutil.copy2(ROOT/'output/optics_bench/ReceiverPCBA-review.step',OUT/'ReceiverPCBA.step')
+shutil.copy2(ROOT/'output/optics_bench/pcba_clearance.json',OUT/'pcba-fixture-clearance.json')
+print(json.dumps(report,indent=2))

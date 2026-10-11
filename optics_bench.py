@@ -75,34 +75,43 @@ def build():
     lower=lower.cut(cyl(25.5,0,22)).removeSplitter()
     add('LowerShroud','Print | fixed lower shroud and PCB clamp',lower,True,color=dark)
     screwpts=[(33*math.cos(t*2*math.pi/3),33*math.sin(t*2*math.pi/3)) for t in range(3)]
-    carrier=union([ring(29.7,24.5,-3,3),ring(29,25.25,0,3.6),spider(-3)]+[cyl(4.5,-3,6.6,x,y) for x,y in screwpts])
+    carrier=union([ring(29.7,24.5,-3,3),ring(29,25.25,0,4.2),spider(-3)]+[cyl(4.5,-3,7.2,x,y) for x,y in screwpts])
     carrier=holes(carrier,screwpts,1.1,-7,14)
+    # Three straight-cut cushions replace the fragile 0.7 mm-wide gasket ring.
+    pad_angles=[60,180,300]
+    for angle in pad_angles:
+        pocket=box(24.5,-2.7,3,2.4,5.4,1.3)
+        pocket.rotate(V(),V(0,0,1),angle)
+        carrier=carrier.cut(pocket).removeSplitter()
     add('LensCarrier','Print | adjustable lens carrier',carrier,True,True,blue)
     tube=holes(union([ring(29.7,27.8,-17.5,14.5)]+[cyl(4.5,-5,2,x,y) for x,y in screwpts]),screwpts,1.1,-6,5)
     add('UpperShroud','Print | removable upper telescoping tube',tube,True,True,dark)
     # Plano-convex lens: flat rear at z=0; convex vertex at z=12.
     lens=cyl(25,0,12).common(Part.makeSphere(39.24,V(0,0,12-39.24)))
     o=add('Lens','Edmund 48-795 | nominal optical solid',lens,moving=True,color=(.6,.83,.94));o.ViewObject.Transparency=65
-    retainer=holes(union([ring(29,24.5,3.6,2)]+[cyl(4.5,3.6,2,x,y) for x,y in screwpts]),screwpts,1.1,2,5)
+    retainer=holes(union([ring(29,24.5,4.2,2)]+[cyl(4.5,4.2,2,x,y) for x,y in screwpts]),screwpts,1.1,2,6)
     add('LensRetainer','Print | removable lens retainer',retainer,True,True,blue)
-    gasket=ring(25,24.5,3,0.6).cut(lens).removeSplitter()
-    add('LensGasket','Soft lens rim gasket | compressed fit envelope, not print',gasket,moving=True,color=(.3,.3,.3))
+    for i,angle in enumerate(pad_angles,1):
+        pad=box(24.5,-2.5,3,2,5,1.2)
+        pad.rotate(V(),V(0,0,1),angle)
+        pad=pad.cut(lens).removeSplitter()
+        add('LensCushion%d'%i,'Cut | 2 x 5 mm silicone foam pad, McMaster 86235K62, 1/16 inch free thickness',pad,moving=True,color=(.9,.9,.9),kind='Cut from purchased sheet')
     for i,(x,y) in enumerate(HOLES,1):
         add('Rod%d'%i,'M3 threaded rod | cut 70 mm',cyl(1.5,-18,70,x,y))
         add('PCBSpacer%d'%i,'Print | PCB support spacer 8 mm',ring(3,1.7,-8,8,x,y),True,color=blue)
-        for suffix,z,h,typ,mov in [('BaseWasher',-12.8,.8,'washer',False),('BaseNut',-15.2,2.4,'nut',False),
-            ('PCBWasher',4.6,.8,'washer',False),('PCBNut',5.4,2.4,'nut',False),
-            ('FocusLowerNut',-6.2,2.4,'nut',True),('FocusLowerWasher',-3.8,.8,'washer',True),
-            ('FocusUpperWasher',0,.8,'washer',True),('FocusUpperNut',.8,2.4,'nut',True)]:
+        for suffix,z,h,typ,mov in [('BaseWasher',-12.5,.5,'washer',False),('BaseNut',-14.9,2.4,'nut',False),
+            ('PCBWasher',4.6,.5,'washer',False),('PCBNut',5.1,2.4,'nut',False),
+            ('FocusLowerNut',-5.9,2.4,'nut',True),('FocusLowerWasher',-3.5,.5,'washer',True),
+            ('FocusUpperWasher',0,.5,'washer',True),('FocusUpperNut',.5,2.4,'nut',True)]:
             s=ring(3.5,1.6,z,h,x,y) if typ=='washer' else hexnut(x,y,z,5.5,h,1.5)
             add(suffix+str(i),'M3 '+suffix,s,moving=mov)
     for i,(x,y) in enumerate(screwpts,1):
-        # 14 mm under-head screw clamps retainer, carrier and tube flange.
-        screw=union([cyl(1,-8,14,x,y),cyl(1.9,6,2,x,y)])
-        add('RetainerScrew%d'%i,'M2 x 14 socket screw | thread/drive simplified',screw,moving=True)
-        add('RetainerTopWasher%d'%i,'M2 washer 5 OD x 0.4',ring(2.5,1.1,5.6,.4,x,y),moving=True)
-        add('RetainerBottomWasher%d'%i,'M2 washer 5 OD x 0.4',ring(2.5,1.1,-5.4,.4,x,y),moving=True)
-        add('RetainerNut%d'%i,'M2 hex nut 4 AF x 1.6',hexnut(x,y,-7,4,1.6,1),moving=True)
+        # 16 mm under-head screw clamps retainer, carrier and tube flange.
+        screw=union([cyl(1,-9.5,16,x,y),cyl(1.9,6.5,2,x,y)])
+        add('RetainerScrew%d'%i,'M2 x 16 socket screw | thread/drive simplified',screw,moving=True)
+        add('RetainerTopWasher%d'%i,'M2 washer 5 OD x 0.3',ring(2.5,1.1,6.2,.3,x,y),moving=True)
+        add('RetainerBottomWasher%d'%i,'M2 washer 5 OD x 0.3',ring(2.5,1.1,-5.3,.3,x,y),moving=True)
+        add('RetainerNut%d'%i,'M2 hex nut 4 AF x 1.6',hexnut(x,y,-6.9,4,1.6,1),moving=True)
     p.Proxy.place(p);d.recompute()
     for o in features: o.ViewObject.Visibility=True
     group.ViewObject.Visibility=True
@@ -126,7 +135,9 @@ def validate(d,features):
                 if all(min(getattr(ba,axis+'Max'),getattr(bb,axis+'Max'))-max(getattr(ba,axis+'Min'),getattr(bb,axis+'Min'))>1e-5 for axis in 'XYZ'):
                     volume=sa.common(sb).Volume
                     if volume>1e-5:result['collisions'].append({'gap':gap,'a':a.Name,'b':b.Name,'volume_mm3':volume})
-        pairs=[('Lens','LensCarrier'),('Lens','LensGasket'),('LensGasket','LensRetainer'),('UpperShroud','LensCarrier')]
+        pairs=[('Lens','LensCarrier'),('UpperShroud','LensCarrier')]
+        for i in range(1,4):
+            pairs.extend([('Lens','LensCushion%d'%i),('LensCushion%d'%i,'LensRetainer'),('LensCushion%d'%i,'LensCarrier')])
         for i in range(1,4):
             pairs.extend([('RetainerTopWasher%d'%i,'LensRetainer'),('RetainerBottomWasher%d'%i,'UpperShroud'),('RetainerNut%d'%i,'RetainerBottomWasher%d'%i)])
         for i in range(1,5):

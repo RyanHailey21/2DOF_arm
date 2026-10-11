@@ -1,0 +1,17 @@
+[
+  {
+    "gap_mm": 18,
+    "detector_height_mm": 2.7,
+    "collisions": []
+  },
+  {
+    "gap_mm": 24,
+    "detector_height_mm": 3.2,
+    "collisions": []
+  },
+  {
+    "gap_mm": 30,
+    "detector_height_mm": 3.7,
+    "collisions": []
+  }
+]

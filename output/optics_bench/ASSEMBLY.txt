@@ -1,4 +1,23 @@
-RECEIVER OPTICS BENCH -- PROTOTYPE, 2026-10-10
+SELECTED LENS UPDATE -- 2026-10-10
+The user selected Eisco PH0532CCV / Amazon B0FKHMTNPM for the affordable prototype.
+Product: https://www.amazon.com/dp/B0FKHMTNPM
+Manufacturer: https://www.eiscolabs.com/products/ph0532ccv
+Amazon search listed $12.99; stock, delivered price and Prime are unverified.
+The Amazon connector labels the link affiliate. No order has been placed.
+Nominal diameter 50 mm, focal length 50 mm, plano-convex optical glass.
+
+The existing R2 CAD, STEP and STL retention geometry still represents Edmund
+48-795, NOT a measured Eisco lens. Saved collision/contact checks cover that
+reference geometry only. Do not use those reports as evidence of Eisco fit.
+Print the base, spacers and shroud fit samples now. Defer the final LensCarrier
+and LensRetainer until the actual Eisco diameter, center thickness, edge thickness
+and rim profile are measured. Then adjust/recheck the seat, pads and hard stop.
+Do not force the lens into the existing clamp or assume its 12 mm reference
+center thickness applies. Foam-pad preload also depends on the measured rim.
+Test the actual 940 nm emitter/receiver response and tune spacing on the bench.
+The previous Edmund lens remains a documented fallback, not the selected buy.
+
+RECEIVER OPTICS BENCH -- R2 FIXTURE FIRST ARTICLE, 2026-10-10
 
 This is a separate bench fixture. It is not mounted on the arm and is not an
 approved arm payload. The optical configuration is model-screened, not measured.
@@ -21,19 +40,40 @@ included. Lens pocket diameter: 50.5 mm; nominal lens diameter: 50 mm.
 Use an opaque material and test opacity with the actual IR emitter; visible
 black color alone does not establish opacity at 940 nm. Seal seam/light leaks
 with opaque removable tape during optical testing. Do not paint optical faces.
+Starting process: black PETG, 0.4 mm nozzle, 0.2 mm layers, four perimeters,
+five top/bottom layers, 40% infill. Tune temperature to the filament supplier.
+Keep supplied orientations. Clear brim/elephant-foot from sliding surfaces.
+Post-clear M3 holes to 3.4 mm and M2 holes to 2.2 mm if needed; deburr.
+Check the 50.5 mm lens pocket with a gauge before inserting glass. Do not force
+glass into an undersized pocket. Target sliding radial clearance 0.2-0.4 mm.
+Frame and carrier must sit flat without rocking. Reject warped parts.
+Several parts can share a bed after a fit trial, leaving 5 mm between brims.
+Do not scale the whole model to fix a local fit.
 
 HARDWARE
 4 x M3 threaded rods, cut length 70 mm (threads not drawn).
 16 x M3 hex nuts, nominal 5.5 mm across flats x 2.4 mm tall.
-16 x M3 washers, 7 mm OD x 3.2 mm ID x 0.8 mm thick.
-3 x M2 x 14 mm socket screws (under-head length).
+16 x M3 washers, 7 mm OD x 3.2 mm ID x 0.5 mm thick.
+3 x M2 x 16 mm socket screws (under-head length).
 3 x M2 hex nuts, 4 mm across flats x 1.6 mm tall.
-6 x M2 washers, 5 mm OD x 2.2 mm ID x 0.4 mm thick.
-1 x soft, non-abrasive lens rim gasket: 49 mm ID / 50 mm OD; modeled as a
-compressed envelope between the curved glass rim and the retainer. Select
-compliance on the bench; do not replace this with a rigid printed washer.
+6 x M2 washers, 5 mm OD x 2.2 mm ID x 0.3 mm thick.
+3 x lens cushions, straight-cut 2.0 x 5.0 mm (+/-0.1 mm), from McMaster
+86235K62 ultra-soft open-cell silicone foam, 1/16 inch (1.5875 mm) FREE thickness.
+Buy one 6 x 6 inch plain sheet. Cut a 5 mm strip, then three 2 mm pieces with
+a sharp knife and straightedge away from the glass. LensCushion.dxf is ONE
+2 x 5 mm outline in millimeters; make three. No adhesive or ring cutting needed.
+Set pads in the three carrier pockets at 60, 180 and 300 degrees. The 5 mm
+dimension runs tangentially. Keep cut particles off glass. The CAD represents
+the installed compressed envelopes, not the free sheet cutting thickness.
+The retainer hard stop is 4.2 mm above the lens rear face. Available space above
+the glass contact band is about 0.80-1.19 mm, with 1.2 mm pocket depth outside
+the lens. Foam preload must be tested: no rattle, all three plastic stops seat,
+no retainer bowing. If too stiff, stop and reduce preload; never use screw
+torque to force the glass. These pads cushion the lens; they do not seal light.
+See PURCHASING.txt for exact hardware SKUs and tooling.
 1 x receiver PCB with 98 x 76 mm M3 hole pattern (outline matches EasyEDA).
-1 x Edmund 48-795 lens candidate, 50 mm diameter, 12 mm center thickness.
+1 x selected Eisco PH0532CCV lens; 50 mm diameter / 50 mm nominal focal length.
+Existing CAD lens: Edmund reference, 12 mm center thickness; not Eisco dimensions.
 Lens, PCB and component shapes are nominal/reference models, not supplied parts.
 
 ASSEMBLY ORDER
@@ -46,10 +86,12 @@ ASSEMBLY ORDER
    tube over the lower tube, with its three screw ears facing up. Add LensCarrier
    on top of the tube, with carrier arms on the rod washers. Clamp the arms with
    four upper washers and nuts, leaving adjustment possible.
-4. Seat the lens flat face downward on the carrier lip; curved face toward the
-   emitter. Fit the soft rim gasket and LensRetainer. The three M2 x 14 screws
+4. Clean and smooth the lens seat; remove burrs and grit. Seat the lens flat
+   face downward on the carrier lip; curved face toward the
+   emitter. Fit the three foam cushions in their pockets and LensRetainer. The three M2 x 16 screws
    pass through top washers, retainer, carrier and upper-tube ears into bottom
-   washers/nuts. The plastic hard stops support the retainer; avoid glass stress.
+   washers/nuts. Use M2 x 16 screws. The plastic hard stops support the retainer;
+   avoid glass stress. Check all three stops seat evenly before continuing.
 5. Adjust all four lens-support nuts equally, then lock the upper nuts. Confirm
    the carrier remains parallel to the PCB and the telescope slides freely.
 6. Connect the signal/power headers with cable slack. Their CAD shapes represent
@@ -73,6 +115,17 @@ distances from 100 to 300 mm. Record 16 counts, position, gap, brightness and
 ambient condition. Check detector silence, all-channel saturation and steering
 sign. Tune spacing and brightness before using the arm. Near-center dead zones
 and real circuit tolerances remain unresolved until measured.
-No IR-pass filter is modeled or selected yet. A filter changes throughput and
-must be included in the bench calibration. Set a measured stopping rule before
+R1 is an unfiltered, controlled-indoor optical prototype. No IR-pass filter is
+in its build BOM. Ambient/sunlight operation is not qualified. Any later filter
+changes throughput and must be included in calibration. Set a measured stopping rule before
 motion; brightness alone is not a reliable range measurement.
+
+R2 VERIFICATION
+80 valid single solids; no interference at gap 18/24/30 mm and detector-height
+2.7/3.2/3.7 mm combinations; all required contacts pass; nine closed print meshes.
+Native populated PCBA STEP was checked separately against fixture/hardware at
+three bounding/nominal settings: no intersections above the screening tolerance.
+All 330 PCB components have linked models; library models are not toleranced
+supplier inspection data. Trim through-hole solder leads below the PCB to no
+more than 2 mm protrusion and check wiring clearance during assembly.
+ReceiverPopulatedAssembly.FCStd is the populated visual review assembly.

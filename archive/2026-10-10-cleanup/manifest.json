@@ -1,0 +1,104 @@
+[
+  {
+    "original": "README.md",
+    "archive": "archive/2026-10-10-cleanup/original-specification.md",
+    "sha256": "44aa94f3db4a78c09d2a9e32a615d5ca6179784d6317d2af6e8fb07e616e095f",
+    "moved": false
+  },
+  {
+    "original": "CAD_NOTES.md",
+    "archive": "archive/2026-10-10-cleanup/cad-notes-with-history.md",
+    "sha256": "6db674db6ce87f7ae4e705ac13cac119366dd98d36c9207421a134b70d7ef4b7",
+    "moved": false
+  },
+  {
+    "original": "prepare_receiver_package.py",
+    "archive": "archive/2026-10-10-cleanup/scripts/prepare_receiver_package.py.txt",
+    "sha256": "f61813e6bf275493d47307eaedbd99d09420da07ca3be5e249a195b7e70a8adc",
+    "moved": true
+  },
+  {
+    "original": "update_receiver_sourcing.py",
+    "archive": "archive/2026-10-10-cleanup/scripts/update_receiver_sourcing.py.txt",
+    "sha256": "d36aaf2bf4bddbae5163e28491a73777a0e205ef546f9ce25e7c4df2ffe2b2f2",
+    "moved": true
+  },
+  {
+    "original": "finalize_receiver_package.py",
+    "archive": "archive/2026-10-10-cleanup/scripts/finalize_receiver_package.py.txt",
+    "sha256": "e7f4ea65e9c079ab0e5c025167de4c48be9d1f5d8197d5b527a36f2b45990948",
+    "moved": false
+  },
+  {
+    "original": "output/bom-linking/link-boms.mjs",
+    "archive": "archive/2026-10-10-cleanup/scripts/link-boms.mjs.txt",
+    "sha256": "7c4cb5fd81d974ca5325829fc78ff2c4b22d9dc00019942adbab5e3584564aca",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/LensGasket.dxf",
+    "archive": "archive/2026-10-10-cleanup/superseded/LensGasket.dxf",
+    "sha256": "0385798b06a01ea0385966db531430bae0b872cad7cba7ee309040ef5758c46e",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/ReceiverOpticsBench-before-R1.FCStd",
+    "archive": "archive/2026-10-10-cleanup/superseded/ReceiverOpticsBench-before-R1.FCStd",
+    "sha256": "b8c599ebee7aa4167bd7480e20b36bd012154ee8ac13b2cb05aaa345c7a66243",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/ReceiverOpticsBench-before-cushions.FCStd",
+    "archive": "archive/2026-10-10-cleanup/superseded/ReceiverOpticsBench-before-cushions.FCStd",
+    "sha256": "28ab9e21fc5bdbbf4ef011c3410e67f10b888fcd8d750aab3657b9f503e55b82",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/ReceiverPCBAReview.FCStd",
+    "archive": "archive/2026-10-10-cleanup/superseded/ReceiverPCBAReview.FCStd",
+    "sha256": "191bf200fe39fb92e79533559cc95c5e2764c3564e3aae1364553e7134b93fbd",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/Hardware-BOM-portable.csv",
+    "archive": "archive/2026-10-10-cleanup/superseded/Hardware-BOM-portable.csv",
+    "sha256": "4efb5b6206b8b78e9f526c3c9862330572e86abb86d74aaac6431fa14f0b3ac6",
+    "moved": true
+  },
+  {
+    "original": "output/2DOF_Belt_Arm.20261010-171939.FCBak",
+    "archive": "archive/2026-10-10-cleanup/backups/2DOF_Belt_Arm.20261010-171939.FCBak",
+    "sha256": "242fd8b3067bfe728a59502a1950ef68b09ac79ae40cd5da8f6bdb1892bdf598",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/ReceiverOpticsBench.20261010-223810.FCBak",
+    "archive": "archive/2026-10-10-cleanup/backups/ReceiverOpticsBench.20261010-223810.FCBak",
+    "sha256": "63b756aa78b46331f78911cacfe5b68c56906c5ec4b96239dcfc33b68fff3e95",
+    "moved": true
+  },
+  {
+    "original": "output/optics_bench/ReceiverPopulatedAssembly.20261010-220158.FCBak",
+    "archive": "archive/2026-10-10-cleanup/backups/ReceiverPopulatedAssembly.20261010-220158.FCBak",
+    "sha256": "e5e81792abb98ac744e2b9d4032c1f6f7f2a175668e00cee8ab56af6d23048ef",
+    "moved": true
+  },
+  {
+    "original": "C:\\Users\\ryanh\\Desktop\\neuromorphic_IR_sensor\\fabrication\\receiver-optics-R2\\capture-packaging-script.py.txt",
+    "archive": "archive/2026-10-10-cleanup/package-history/capture-packaging-script.py.txt",
+    "sha256": "f61813e6bf275493d47307eaedbd99d09420da07ca3be5e249a195b7e70a8adc",
+    "moved": true
+  },
+  {
+    "original": "C:\\Users\\ryanh\\Desktop\\neuromorphic_IR_sensor\\fabrication\\receiver-optics-R2\\finalization-script.py.txt",
+    "archive": "archive/2026-10-10-cleanup/package-history/finalization-script.py.txt",
+    "sha256": "e7f4ea65e9c079ab0e5c025167de4c48be9d1f5d8197d5b527a36f2b45990948",
+    "moved": true
+  },
+  {
+    "original": "C:\\Users\\ryanh\\Desktop\\neuromorphic_IR_sensor\\fabrication\\receiver-optics-R2\\sourcing-packaging-script.py.txt",
+    "archive": "archive/2026-10-10-cleanup/package-history/sourcing-packaging-script.py.txt",
+    "sha256": "d36aaf2bf4bddbae5163e28491a73777a0e205ef546f9ce25e7c4df2ffe2b2f2",
+    "moved": true
+  }
+]

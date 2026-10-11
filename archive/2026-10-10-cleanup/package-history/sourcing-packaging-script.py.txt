@@ -1,0 +1,166 @@
+"""Package the R2 mechanical sourcing revision; preserve the original PCB BOM."""
+from pathlib import Path
+import csv, shutil, json
+ROOT=Path(__file__).resolve().parent
+FIX=ROOT/'output/optics_bench'
+EDA=Path(r'C:\Users\ryanh\Desktop\neuromorphic_IR_sensor')
+OLD=EDA/'fabrication/receiver-optics-R1'
+OUT=EDA/'fabrication/receiver-optics-R2'
+OUT.mkdir(exist_ok=True)
+for p in OLD.iterdir():
+    if p.is_file() and p.name not in {'SHA256-manifest.json','SOURCING_AUDIT.txt','finalization-script.py.txt'}:
+        shutil.copy2(p,OUT/p.name)
+p=FIX/'ASSEMBLY.txt'
+s=p.read_text()
+s=s.replace('R1 FIRST ARTICLE','R2 FIXTURE FIRST ARTICLE').replace('R1 VERIFICATION','R2 VERIFICATION').replace('78 valid single solids','80 valid single solids')
+start=s.index('1 x soft, closed-cell')
+end=s.index('1 x receiver PCB',start)
+s=s[:start]+'''3 x lens cushions, straight-cut 2.0 x 5.0 mm (+/-0.1 mm), from McMaster
+86235K62 ultra-soft open-cell silicone foam, 1/16 inch (1.5875 mm) FREE thickness.
+Buy one 6 x 6 inch plain sheet. Cut a 5 mm strip, then three 2 mm pieces with
+a sharp knife and straightedge away from the glass. LensCushion.dxf is ONE
+2 x 5 mm outline in millimeters; make three. No adhesive or ring cutting needed.
+Set pads in the three carrier pockets at 60, 180 and 300 degrees. The 5 mm
+dimension runs tangentially. Keep cut particles off glass. The CAD represents
+the installed compressed envelopes, not the free sheet cutting thickness.
+The retainer hard stop is 4.2 mm above the lens rear face. Available space above
+the glass contact band is about 0.80-1.19 mm, with 1.2 mm pocket depth outside
+the lens. Foam preload must be tested: no rattle, all three plastic stops seat,
+no retainer bowing. If too stiff, stop and reduce preload; never use screw
+torque to force the glass. These pads cushion the lens; they do not seal light.
+See PURCHASING.txt for exact hardware SKUs and tooling.
+''' + s[end:]
+s=s.replace('emitter. Fit the soft rim gasket and LensRetainer.','emitter. Fit the three foam cushions in their pockets and LensRetainer.')
+p.write_text(s,encoding='utf-8')
+mechanical=[
+ ('M3 rod',4,'70 mm each','McMaster','94185A578','1 x 300 mm rod','https://www.mcmaster.com/product/94185A578/','Cut four 70 mm lengths; 20 mm total kerf/cleanup allowance; M3x0.5'),
+ ('M3 nut',16,'5.5 AF x 2.4 mm; M3x0.5','McMaster','90592A009','1 pack (100)','https://www.mcmaster.com/90592A009/','DIN 934; catalog dimensions checked'),
+ ('M3 washer',16,'3.2 ID x 7 OD x 0.5 mm','Olander','.3NFLWS','16 pieces','https://www.olander.com/items/.3NFLWS','In-stock listing; McMaster cross-reference 93475A210'),
+ ('M2 screw',3,'M2x0.4 x 16 mm; head 3.8 diameter x 2 high','Accu','SSC-M2-16-A4','3 pieces','https://accu-components.com/us/metric-cap-head-screws/3047-SSC-M2-16-A4','DIN 912 / ISO 4762; 1.5 mm hex drive; catalog order route, delivery not confirmed'),
+ ('M2 nut',3,'4 AF x 1.6 mm; M2x0.4','McMaster','90592A004','1 pack (100)','https://www.mcmaster.com/90592A004/','DIN 934; catalog dimensions checked'),
+ ('M2 washer',6,'2.2 ID x 5 OD x 0.3 mm','Olander','.2NFLWS','6 pieces','https://www.olander.com/items/.2NFLWS','In-stock listing; McMaster cross-reference 93475A195'),
+ ('Foam cushions',3,'2 x 5 mm cut pads; 1/16 inch free thickness','McMaster','86235K62','1 sheet 6 x 6 inch','https://www.mcmaster.com/86235K62/','White ultra-soft open-cell silicone; plain backing; knife cut; physical preload test required'),
+ ('Lens',1,'50 mm diameter x 50 mm EFL PCX NIR-I','Edmund Optics','48-795','1 piece','https://www.edmundoptics.com/p/500mm-dia-x-500mm-fl-nir-i-coated-plano-convex-lens/9145/','Supplier displayed 20+ stock at check; flat face toward detector'),
+]
+with (FIX/'Hardware-Purchasing.csv').open('w',newline='',encoding='utf-8-sig') as f:
+    w=csv.writer(f);w.writerow(['Part','Installed quantity','Required dimensions','Supplier','SKU','Buy quantity','URL','Evidence / work']);w.writerows(mechanical)
+text='''R2 FIXTURE BUY / MAKE PLAN -- checked 2026-10-10 America/Chicago
+Scope: separate receiver optical bench, not the whole arm.
+Hardware-Purchasing.csv gives installed quantities, exact catalog identifiers,
+purchase units, dimensions and links. Catalog existence is verified; stock is
+not reserved and a delivery date has not been confirmed. Nothing was ordered.
+McMaster MCP supplied product/search links, but its detail tool omitted size
+fields. Dimensions were cross-checked against catalog tables and suppliers:
+https://www.mcmaster.com/products/98676A116/ (DIN 934 M2/M3 nut table)
+https://www.mcmaster.com/products/plates/material~silicone-foam/ (86235K62 sheet)
+The nut table URL contains another SKU; use the exact M2/M3 rows in the CSV.
+
+MAKE: print BenchFrame, LowerShroud, LensCarrier, UpperShroud, LensRetainer,
+and four PCBSpacer instances. Use supplied nine STL files and ASSEMBLY.txt.
+Cut four rods from purchased threaded stock; thread a nut onto the stock before
+cutting, deburr, then remove the nut to clean the thread. Check all nuts travel.
+Cut three rectangular foam pads; the earlier narrow ring is obsolete for R2.
+Do not combine an R1 ring/carrier with this R2 cushion design.
+BUY: glass lens, threaded stock, nuts, washers, screws and foam sheet.
+No bearings are needed in this manually adjusted, locked optical fixture.
+MAKE BY PCB FABRICATION: use the supplied receiver Gerbers/drills and assembly
+files; PCB procurement remains subject to the separate electronics sourcing
+audit. Printing a PCB or lens with an ordinary FDM printer is not a substitute.
+
+TOOLS / CONSUMABLES: FDM printer, opaque PETG, caliper, fine hacksaw or suitable
+rod cutoff tool, small file, 5.5 mm and 4 mm nut drivers/wrenches, 1.5 mm hex key,
+2.2/3.4 mm drills for hole cleanup, sharp knife, ruler and cutting mat. Handle
+optics with clean lens tissue; clean print/cutting debris before inserting glass.
+Hand assembly needs fine soldering/reflow tools, flux and cleaning materials;
+alternatively have a PCB assembler populate the supplied mixed SMD/TH design.
+Bench acceptance also requires a regulated 3.3 V current-limited supply, meter,
+oscilloscope/capture hardware and the existing 2 kHz IR emitter.
+
+BENCH LEADS: one Adafruit 266 pack (40 female/female 2.54 mm jumpers, 150 mm).
+Newark 42X1200 displayed 137 packs in stock:
+https://www.newark.com/adafruit/266/premium-female-female-jumper-wires/dp/42X1200
+Use 16 signal leads plus 16 ground leads at J1 and two leads at J2; six spares.
+Label both ends, pair each signal with its adjacent ground, and secure slack
+to the frame without loading header pins. Keep this short harness on the bench.
+J1 odd pins 1..31 = SPIKE_00_N..SPIKE_15_N; even pins = GND.
+J2 pin 1 = +3.3 V; pin 2 = GND. Confirm continuity/polarity before power.
+The supply/instrument end must match the user's equipment. Tang Nano pin
+assignment, motor wiring and a moving-arm cable harness are not released here.
+
+CHECKS: 80 valid solids; contacts/interference passed at nine gap/height
+combinations; nine watertight print meshes; native populated-PCBA clearance
+screen passed three bounding/nominal settings. Foam force, print fit and
+optical response still require a first physical article.
+'''
+(FIX/'PURCHASING.txt').write_text(text,encoding='utf-8')
+shutil.copy2(FIX/'Hardware-Purchasing.csv',OUT/'Hardware-Purchasing.csv')
+shutil.copy2(FIX/'PURCHASING.txt',OUT/'PURCHASING.txt')
+audit='''SOURCING AUDIT -- R2 fixture with unchanged R1 receiver PCB
+Checked 2026-10-10 America/Chicago. No purchase or supplier submission made.
+
+MECHANICAL: every modeled physical fixture part has a purchase or make route.
+See Hardware-Purchasing.csv and OpticalFixture/ASSEMBLY.txt. R2 replaces the
+unresolved narrow foam ring with three straight-cut cushions from a specific
+McMaster sheet. LensCarrier geometry and all assembly exports were updated.
+
+ELECTRONICS: all component types are commercially obtainable. The exact native
+BOM is not an all-in-stock kit. Electronics-Sourcing.csv covers every native
+BOM row; seven alternate MPNs are CANDIDATES, not automatic substitutions.
+The original electrical/native BOM is preserved and remains authoritative.
+Candidates retain nominal value, tolerance and package family; headers retain
+2.54 mm pitch. Before an assembly order, finish part-specific land/height,
+DC-bias and pin-number checks and synchronize selected substitutes in canonical
+and native metadata plus assembly outputs. No PCB copper changes were made.
+In particular, retain C0G/NP0 for the 10 nF parts; do not accept X7R substitutes.
+
+BAT54WS: the exact Diotec SOD-323F exists but both checked major distributors
+currently show zero stock. DigiKey accepts backorders and displayed 3000 due
+16-Oct-2026; that date is an estimate, not secured inventory. A 15,000-unit
+marketplace listing for BAT54WS-AQ is not a practical 16-piece prototype order
+and is not an approved replacement. Do not substitute a different manufacturer's
+SOD-323 solely on the BAT54 name.
+
+Several cached search snippets claimed inventory that the opened product pages
+contradicted. The CSV uses the opened page where available, not those snippets.
+In particular LCSC C15850 and C389113 are out of stock; DigiKey showed 63 of
+Samsung CL21A106KAYNNNE, and TDK C1608NP01H103J080AA is the current 10 nF candidate.
+
+BENCH CONNECTIONS: purchased 2.54 mm jumper lead route and receiver pin mapping
+are documented in PURCHASING.txt. Supply/instrument connectors depend on the
+equipment used. No finished Tang Nano / moving-arm harness is claimed.
+
+RELEASE: mechanical first-article files are prepared. Full PCBA procurement
+release remains on hold for the alternate-part checks/metadata update and
+diode delivery. Bare-board fabrication can be quoted from unchanged R1 Gerbers.
+Physical electrical/optical testing and supplier CAM/setup acceptance are still
+required. A sourcing route does not establish a measured tracking performance.
+'''
+(OUT/'SOURCING_AUDIT.txt').write_text(audit,encoding='utf-8')
+rows=list(csv.DictReader((OUT/'BOM-assembly.csv').open(encoding='utf-8-sig')))
+alternates={
+ 'C54119025':('TDK C1608NP01H103J080AA','DigiKey 445-14056-1-ND','https://www.digikey.com/en/products/detail/tdk/C1608NP01H103J080AA/3955722','4675 displayed; candidate 10 nF C0G 5% 50 V 0603; max height 0.90 mm'),
+ 'C49326679':('Samsung CL21A106KAYNNNE','DigiKey 1276-2891-1-ND','https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A106KAYNNNE/3890977','63 displayed; candidate 10 uF X5R 10% 25 V 0805; max height 1.45 mm; check DC bias'),
+ 'C3016388':('UNI-ROYAL 0603WAF1003T5E','LCSC C25803','https://www.lcsc.com/product-detail/C25803.html','11986000 displayed; minimum 100; candidate 100k 1% 0603 100mW 75V'),
+ 'C21190':('Yageo RC0603FR-071KL','LCSC C22548','https://www.lcsc.com/product-detail/C22548.html','10611600 displayed; minimum 100; candidate 1k 1% 0603 100mW 75V'),
+ 'C3016110':('Yageo RC0603FR-0710ML','LCSC C114606','https://www.lcsc.com/product-detail/C114606.html','828100 displayed; minimum 100; candidate 10M 1% 0603 100mW 75V'),
+ 'C24328':('Samtec TSW-116-07-G-D','DigiKey 612-TSW-116-07-G-D-ND','https://www.digikey.com/en/products/detail/samtec-inc/TSW-116-07-G-D/1101261','367 displayed; candidate 2x16; 2.54 mm pitch/row pitch; 5.84 mm mating/2.54 mm tail'),
+ 'C22368212':('Samtec TSW-102-07-G-S','Newark 12P1258','https://www.newark.com/samtec/tsw-102-07-g-s/connector-header-2pos-1row-2-54mm/dp/12P1258','19000 supplier stock displayed; candidate 1x2; 2.54 mm pitch'),
+}
+with (OUT/'Electronics-Sourcing.csv').open('w',newline='',encoding='utf-8-sig') as f:
+    w=csv.writer(f);w.writerow(['Native LCSC','Native MPN','Installed quantity','Designators','Procurement MPN / candidate','Supplier','URL','Status'])
+    for r in rows:
+        code=r['LCSC Part #']
+        if code in alternates:
+            mpn,supplier,url,state=alternates[code];state='CANDIDATE NOT RELEASED: '+state
+        elif code=='C212745':
+            mpn=r['Manufacturer Part'];supplier='DigiKey 4878-BAT54WSCT-ND';url='https://www.digikey.com/en/products/detail/diotec-semiconductor/BAT54WS/21380312';state='Exact Diotec part; backorder; 0 stock, 3000 estimated 16-Oct-2026; no delivery commitment'
+        else:
+            mpn=r['Manufacturer Part'];supplier='LCSC '+code;url=f'https://www.lcsc.com/product-detail/{code}.html';state='Exact original part; in-stock listing seen in this sourcing audit; not reserved'
+        w.writerow([code,r['Manufacturer Part'],r['Quantity'],r['Designator'],mpn,supplier,url,state])
+assert len(rows)==16 and sum(int(r['Quantity']) for r in rows)==330
+p=OUT/'BUILD_README.txt'
+s=p.read_text().replace('RECEIVER + OPTICS R1 -- FIRST-ARTICLE BUILD PACKAGE','RECEIVER PCB R1 + OPTICAL FIXTURE R2 -- FIRST-ARTICLE BUILD PACKAGE')
+s=s.replace('PROCUREMENT HOLD: read SOURCING_AUDIT.txt before ordering the exact BOM.','PCB PROCUREMENT HOLD: read SOURCING_AUDIT.txt. Mechanical purchase/make routes are defined.\nElectronics-Sourcing.csv is a sourcing review, not a replacement assembly BOM.')
+p.write_text(s,encoding='utf-8')
+shutil.copy2(FIX/'pcba_clearance.json',OUT/'pcba-fixture-clearance.json')
+print('R2 sourcing inputs prepared:',OUT)

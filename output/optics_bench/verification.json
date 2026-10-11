@@ -16,19 +16,61 @@
     },
     {
       "gap": 18,
-      "a": "Lens",
-      "b": "LensGasket",
+      "a": "UpperShroud",
+      "b": "LensCarrier",
       "distance_mm": 0.0
     },
     {
       "gap": 18,
-      "a": "LensGasket",
+      "a": "Lens",
+      "b": "LensCushion1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCushion1",
       "b": "LensRetainer",
       "distance_mm": 0.0
     },
     {
       "gap": 18,
-      "a": "UpperShroud",
+      "a": "LensCushion1",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "Lens",
+      "b": "LensCushion2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCushion2",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCushion2",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "Lens",
+      "b": "LensCushion3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCushion3",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCushion3",
       "b": "LensCarrier",
       "distance_mm": 0.0
     },
@@ -48,7 +90,7 @@
       "gap": 18,
       "a": "RetainerNut1",
       "b": "RetainerBottomWasher1",
-      "distance_mm": 3.552713678800501e-15
+      "distance_mm": 0.0
     },
     {
       "gap": 18,
@@ -66,7 +108,7 @@
       "gap": 18,
       "a": "RetainerNut2",
       "b": "RetainerBottomWasher2",
-      "distance_mm": 3.552713678800501e-15
+      "distance_mm": 0.0
     },
     {
       "gap": 18,
@@ -84,7 +126,7 @@
       "gap": 18,
       "a": "RetainerNut3",
       "b": "RetainerBottomWasher3",
-      "distance_mm": 3.552713678800501e-15
+      "distance_mm": 0.0
     },
     {
       "gap": 18,
@@ -214,19 +256,61 @@
     },
     {
       "gap": 24,
-      "a": "Lens",
-      "b": "LensGasket",
+      "a": "UpperShroud",
+      "b": "LensCarrier",
       "distance_mm": 0.0
     },
     {
       "gap": 24,
-      "a": "LensGasket",
+      "a": "Lens",
+      "b": "LensCushion1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCushion1",
       "b": "LensRetainer",
       "distance_mm": 0.0
     },
     {
       "gap": 24,
-      "a": "UpperShroud",
+      "a": "LensCushion1",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "Lens",
+      "b": "LensCushion2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCushion2",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCushion2",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "Lens",
+      "b": "LensCushion3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCushion3",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCushion3",
       "b": "LensCarrier",
       "distance_mm": 0.0
     },
@@ -246,7 +330,7 @@
       "gap": 24,
       "a": "RetainerNut1",
       "b": "RetainerBottomWasher1",
-      "distance_mm": 3.552713678800501e-15
+      "distance_mm": 0.0
     },
     {
       "gap": 24,
@@ -264,7 +348,7 @@
       "gap": 24,
       "a": "RetainerNut2",
       "b": "RetainerBottomWasher2",
-      "distance_mm": 3.552713678800501e-15
+      "distance_mm": 0.0
     },
     {
       "gap": 24,
@@ -282,7 +366,7 @@
       "gap": 24,
       "a": "RetainerNut3",
       "b": "RetainerBottomWasher3",
-      "distance_mm": 3.552713678800501e-15
+      "distance_mm": 0.0
     },
     {
       "gap": 24,
@@ -412,19 +496,61 @@
     },
     {
       "gap": 30,
-      "a": "Lens",
-      "b": "LensGasket",
+      "a": "UpperShroud",
+      "b": "LensCarrier",
       "distance_mm": 0.0
     },
     {
       "gap": 30,
-      "a": "LensGasket",
+      "a": "Lens",
+      "b": "LensCushion1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCushion1",
       "b": "LensRetainer",
       "distance_mm": 0.0
     },
     {
       "gap": 30,
-      "a": "UpperShroud",
+      "a": "LensCushion1",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "Lens",
+      "b": "LensCushion2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCushion2",
+      "b": "LensRetainer",
+      "distance_mm": 1.0823981103942284e-16
+    },
+    {
+      "gap": 30,
+      "a": "LensCushion2",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "Lens",
+      "b": "LensCushion3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCushion3",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCushion3",
       "b": "LensCarrier",
       "distance_mm": 0.0
     },
@@ -444,7 +570,7 @@
       "gap": 30,
       "a": "RetainerNut1",
       "b": "RetainerBottomWasher1",
-      "distance_mm": 0.0
+      "distance_mm": 3.552713678800501e-15
     },
     {
       "gap": 30,
@@ -462,7 +588,7 @@
       "gap": 30,
       "a": "RetainerNut2",
       "b": "RetainerBottomWasher2",
-      "distance_mm": 0.0
+      "distance_mm": 3.552713678800501e-15
     },
     {
       "gap": 30,
@@ -480,7 +606,7 @@
       "gap": 30,
       "a": "RetainerNut3",
       "b": "RetainerBottomWasher3",
-      "distance_mm": 0.0
+      "distance_mm": 3.552713678800501e-15
     },
     {
       "gap": 30,
@@ -603,8 +729,8 @@
       "distance_mm": 0.0
     }
   ],
-  "feature_count": 78,
-  "minimum_telescope_overlap_mm": 1.0,
+  "feature_count": 80,
+  "minimum_telescope_overlap_mm": 1.5,
   "radial_telescope_clearance_mm": 0.3,
   "limitations": [
     "Components are envelopes, not exact populated board models",
@@ -614,13 +740,13 @@
   ],
   "detector_height_extremes": [
     {
-      "detector_height_mm": 2.7,
+      "height_mm": 2.7,
       "invalid": [],
       "collisions": [],
       "contact_failures": []
     },
     {
-      "detector_height_mm": 3.7,
+      "height_mm": 3.7,
       "invalid": [],
       "collisions": [],
       "contact_failures": []
@@ -643,7 +769,7 @@
       "name": "LensCarrier",
       "file": "LensCarrier.stl",
       "watertight": true,
-      "volume_mm3": 8551.144597517185
+      "volume_mm3": 9006.932609695119
     },
     {
       "name": "UpperShroud",
@@ -655,7 +781,7 @@
       "name": "LensRetainer",
       "file": "LensRetainer.stl",
       "watertight": true,
-      "volume_mm3": 1863.778194604131
+      "volume_mm3": 1863.7781946041305
     },
     {
       "name": "PCBSpacer1",
