@@ -1,0 +1,392 @@
+[
+  {
+    "name": "BenchFrame",
+    "label": "Print | open bench support frame",
+    "kind": "Printed"
+  },
+  {
+    "name": "ReceiverPCB",
+    "label": "Receiver PCB | mechanical outline, assumed 1.6 mm FR4",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel00",
+    "label": "P00 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel01",
+    "label": "P01 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel02",
+    "label": "P02 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel03",
+    "label": "P03 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel04",
+    "label": "P04 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel05",
+    "label": "P05 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel06",
+    "label": "P06 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel07",
+    "label": "P07 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel08",
+    "label": "P08 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel09",
+    "label": "P09 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel10",
+    "label": "P10 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel11",
+    "label": "P11 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel12",
+    "label": "P12 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel13",
+    "label": "P13 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel14",
+    "label": "P14 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "Pixel15",
+    "label": "P15 | BPW34 package envelope",
+    "kind": "Reference"
+  },
+  {
+    "name": "SignalHeader",
+    "label": "J1 | mating header/cable clearance reference",
+    "kind": "Reference"
+  },
+  {
+    "name": "PowerHeader",
+    "label": "J2 | power connector clearance reference",
+    "kind": "Reference"
+  },
+  {
+    "name": "LowerShroud",
+    "label": "Print | fixed lower shroud and PCB clamp",
+    "kind": "Printed"
+  },
+  {
+    "name": "LensCarrier",
+    "label": "Print | adjustable lens carrier",
+    "kind": "Printed"
+  },
+  {
+    "name": "UpperShroud",
+    "label": "Print | removable upper telescoping tube",
+    "kind": "Printed"
+  },
+  {
+    "name": "Lens",
+    "label": "Edmund 48-795 | nominal optical solid",
+    "kind": "Purchased"
+  },
+  {
+    "name": "LensRetainer",
+    "label": "Print | removable lens retainer",
+    "kind": "Printed"
+  },
+  {
+    "name": "LensGasket",
+    "label": "Soft lens rim gasket | compressed fit envelope, not print",
+    "kind": "Purchased"
+  },
+  {
+    "name": "Rod1",
+    "label": "M3 threaded rod | cut 70 mm",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBSpacer1",
+    "label": "Print | PCB support spacer 8 mm",
+    "kind": "Printed"
+  },
+  {
+    "name": "BaseWasher1",
+    "label": "M3 BaseWasher",
+    "kind": "Purchased"
+  },
+  {
+    "name": "BaseNut1",
+    "label": "M3 BaseNut",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBWasher1",
+    "label": "M3 PCBWasher",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBNut1",
+    "label": "M3 PCBNut",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerNut1",
+    "label": "M3 FocusLowerNut",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerWasher1",
+    "label": "M3 FocusLowerWasher",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperWasher1",
+    "label": "M3 FocusUpperWasher",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperNut1",
+    "label": "M3 FocusUpperNut",
+    "kind": "Purchased"
+  },
+  {
+    "name": "Rod2",
+    "label": "M3 threaded rod | cut 70 mm001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBSpacer2",
+    "label": "Print | PCB support spacer 8 mm001",
+    "kind": "Printed"
+  },
+  {
+    "name": "BaseWasher2",
+    "label": "M3 BaseWasher001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "BaseNut2",
+    "label": "M3 BaseNut001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBWasher2",
+    "label": "M3 PCBWasher001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBNut2",
+    "label": "M3 PCBNut001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerNut2",
+    "label": "M3 FocusLowerNut001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerWasher2",
+    "label": "M3 FocusLowerWasher001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperWasher2",
+    "label": "M3 FocusUpperWasher001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperNut2",
+    "label": "M3 FocusUpperNut001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "Rod3",
+    "label": "M3 threaded rod | cut 70 mm002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBSpacer3",
+    "label": "Print | PCB support spacer 8 mm002",
+    "kind": "Printed"
+  },
+  {
+    "name": "BaseWasher3",
+    "label": "M3 BaseWasher002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "BaseNut3",
+    "label": "M3 BaseNut002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBWasher3",
+    "label": "M3 PCBWasher002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBNut3",
+    "label": "M3 PCBNut002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerNut3",
+    "label": "M3 FocusLowerNut002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerWasher3",
+    "label": "M3 FocusLowerWasher002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperWasher3",
+    "label": "M3 FocusUpperWasher002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperNut3",
+    "label": "M3 FocusUpperNut002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "Rod4",
+    "label": "M3 threaded rod | cut 70 mm003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBSpacer4",
+    "label": "Print | PCB support spacer 8 mm003",
+    "kind": "Printed"
+  },
+  {
+    "name": "BaseWasher4",
+    "label": "M3 BaseWasher003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "BaseNut4",
+    "label": "M3 BaseNut003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBWasher4",
+    "label": "M3 PCBWasher003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "PCBNut4",
+    "label": "M3 PCBNut003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerNut4",
+    "label": "M3 FocusLowerNut003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusLowerWasher4",
+    "label": "M3 FocusLowerWasher003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperWasher4",
+    "label": "M3 FocusUpperWasher003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "FocusUpperNut4",
+    "label": "M3 FocusUpperNut003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerScrew1",
+    "label": "M2 x 14 socket screw | thread/drive simplified",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerTopWasher1",
+    "label": "M2 washer 5 OD x 0.4",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerBottomWasher1",
+    "label": "M2 washer 5 OD x 0.001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerNut1",
+    "label": "M2 hex nut 4 AF x 1.6",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerScrew2",
+    "label": "M2 x 14 socket screw | thread/drive simplified001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerTopWasher2",
+    "label": "M2 washer 5 OD x 0.002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerBottomWasher2",
+    "label": "M2 washer 5 OD x 0.003",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerNut2",
+    "label": "M2 hex nut 4 AF x 1.001",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerScrew3",
+    "label": "M2 x 14 socket screw | thread/drive simplified002",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerTopWasher3",
+    "label": "M2 washer 5 OD x 0.004",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerBottomWasher3",
+    "label": "M2 washer 5 OD x 0.005",
+    "kind": "Purchased"
+  },
+  {
+    "name": "RetainerNut3",
+    "label": "M2 hex nut 4 AF x 1.002",
+    "kind": "Purchased"
+  }
+]

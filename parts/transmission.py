@@ -17,7 +17,9 @@ def pulley(teeth,y,x=0,z=0,pinion=False,bore=5.5):
         body=body.fuse(cy(4.5,y+9,3,x,z)).removeSplitter()
         # D-bore with 0.15 mm radial and flat clearance.
         body=body.cut(dshaft(y-1,14,x,z,1.65,1.15))
-        body=body.cut(Part.makeCylinder(1.25,6,V(x+1,y+10.5,z),X))
+        # Offset toward the flange so the 3 mm tapped envelope does not
+        # break tangentially through the collar's top face (non-manifold STL).
+        body=body.cut(Part.makeCylinder(1.5,6,V(x+1,y+10,z),X))
     else:
         body=cut(body,[cy(bore/2,y-1,11,x,z)]+bolt_holes_y(20,3.4,y-1,11,x,z))
     return body

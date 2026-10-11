@@ -1,0 +1,685 @@
+{
+  "status": "BENCH_PROTOTYPE",
+  "invalid": [],
+  "collisions": [],
+  "sampled_gaps_mm": [
+    18,
+    24,
+    30
+  ],
+  "contacts": [
+    {
+      "gap": 18,
+      "a": "Lens",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "Lens",
+      "b": "LensGasket",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensGasket",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "UpperShroud",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerTopWasher1",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerBottomWasher1",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerNut1",
+      "b": "RetainerBottomWasher1",
+      "distance_mm": 3.552713678800501e-15
+    },
+    {
+      "gap": 18,
+      "a": "RetainerTopWasher2",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerBottomWasher2",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerNut2",
+      "b": "RetainerBottomWasher2",
+      "distance_mm": 3.552713678800501e-15
+    },
+    {
+      "gap": 18,
+      "a": "RetainerTopWasher3",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerBottomWasher3",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "RetainerNut3",
+      "b": "RetainerBottomWasher3",
+      "distance_mm": 3.552713678800501e-15
+    },
+    {
+      "gap": 18,
+      "a": "BenchFrame",
+      "b": "PCBSpacer1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "PCBSpacer1",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "FocusLowerWasher1",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "BenchFrame",
+      "b": "PCBSpacer2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "PCBSpacer2",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "FocusLowerWasher2",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "BenchFrame",
+      "b": "PCBSpacer3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "PCBSpacer3",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "FocusLowerWasher3",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "BenchFrame",
+      "b": "PCBSpacer4",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "PCBSpacer4",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "FocusLowerWasher4",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 18,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher4",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "Lens",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "Lens",
+      "b": "LensGasket",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensGasket",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "UpperShroud",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerTopWasher1",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerBottomWasher1",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerNut1",
+      "b": "RetainerBottomWasher1",
+      "distance_mm": 3.552713678800501e-15
+    },
+    {
+      "gap": 24,
+      "a": "RetainerTopWasher2",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerBottomWasher2",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerNut2",
+      "b": "RetainerBottomWasher2",
+      "distance_mm": 3.552713678800501e-15
+    },
+    {
+      "gap": 24,
+      "a": "RetainerTopWasher3",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerBottomWasher3",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "RetainerNut3",
+      "b": "RetainerBottomWasher3",
+      "distance_mm": 3.552713678800501e-15
+    },
+    {
+      "gap": 24,
+      "a": "BenchFrame",
+      "b": "PCBSpacer1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "PCBSpacer1",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "FocusLowerWasher1",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "BenchFrame",
+      "b": "PCBSpacer2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "PCBSpacer2",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "FocusLowerWasher2",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "BenchFrame",
+      "b": "PCBSpacer3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "PCBSpacer3",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "FocusLowerWasher3",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "BenchFrame",
+      "b": "PCBSpacer4",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "PCBSpacer4",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "FocusLowerWasher4",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 24,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher4",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "Lens",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "Lens",
+      "b": "LensGasket",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensGasket",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "UpperShroud",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerTopWasher1",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerBottomWasher1",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerNut1",
+      "b": "RetainerBottomWasher1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerTopWasher2",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerBottomWasher2",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerNut2",
+      "b": "RetainerBottomWasher2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerTopWasher3",
+      "b": "LensRetainer",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerBottomWasher3",
+      "b": "UpperShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "RetainerNut3",
+      "b": "RetainerBottomWasher3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "BenchFrame",
+      "b": "PCBSpacer1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "PCBSpacer1",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "FocusLowerWasher1",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher1",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "BenchFrame",
+      "b": "PCBSpacer2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "PCBSpacer2",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "FocusLowerWasher2",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher2",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "BenchFrame",
+      "b": "PCBSpacer3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "PCBSpacer3",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "FocusLowerWasher3",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher3",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "BenchFrame",
+      "b": "PCBSpacer4",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "PCBSpacer4",
+      "b": "ReceiverPCB",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "ReceiverPCB",
+      "b": "LowerShroud",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "FocusLowerWasher4",
+      "b": "LensCarrier",
+      "distance_mm": 0.0
+    },
+    {
+      "gap": 30,
+      "a": "LensCarrier",
+      "b": "FocusUpperWasher4",
+      "distance_mm": 0.0
+    }
+  ],
+  "feature_count": 78,
+  "minimum_telescope_overlap_mm": 1.0,
+  "radial_telescope_clearance_mm": 0.3,
+  "limitations": [
+    "Components are envelopes, not exact populated board models",
+    "1.6 mm board thickness and active-plane height are assumptions",
+    "No threads, screw drives, foam compression physics or print compensation",
+    "No optical performance, opacity or payload validation"
+  ],
+  "detector_height_extremes": [
+    {
+      "detector_height_mm": 2.7,
+      "invalid": [],
+      "collisions": [],
+      "contact_failures": []
+    },
+    {
+      "detector_height_mm": 3.7,
+      "invalid": [],
+      "collisions": [],
+      "contact_failures": []
+    }
+  ],
+  "print_meshes": [
+    {
+      "name": "BenchFrame",
+      "file": "BenchFrame.stl",
+      "watertight": true,
+      "volume_mm3": 16558.732755698013
+    },
+    {
+      "name": "LowerShroud",
+      "file": "LowerShroud.stl",
+      "watertight": true,
+      "volume_mm3": 9527.352730208153
+    },
+    {
+      "name": "LensCarrier",
+      "file": "LensCarrier.stl",
+      "watertight": true,
+      "volume_mm3": 8551.144597517185
+    },
+    {
+      "name": "UpperShroud",
+      "file": "UpperShroud.stl",
+      "watertight": true,
+      "volume_mm3": 5307.097504390405
+    },
+    {
+      "name": "LensRetainer",
+      "file": "LensRetainer.stl",
+      "watertight": true,
+      "volume_mm3": 1863.778194604131
+    },
+    {
+      "name": "PCBSpacer1",
+      "file": "PCBSpacer1.stl",
+      "watertight": true,
+      "volume_mm3": 153.56104890746903
+    },
+    {
+      "name": "PCBSpacer2",
+      "file": "PCBSpacer2.stl",
+      "watertight": true,
+      "volume_mm3": 153.56104890746903
+    },
+    {
+      "name": "PCBSpacer3",
+      "file": "PCBSpacer3.stl",
+      "watertight": true,
+      "volume_mm3": 153.56104890746903
+    },
+    {
+      "name": "PCBSpacer4",
+      "file": "PCBSpacer4.stl",
+      "watertight": true,
+      "volume_mm3": 153.56104890746903
+    }
+  ]
+}

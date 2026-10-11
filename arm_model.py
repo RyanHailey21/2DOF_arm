@@ -1,6 +1,6 @@
 """Parametric FreeCAD features. Load BuildArm.FCMacro before editing a saved model."""
 import FreeCAD as App
-from parts import base, links, motors, transmission, encoders
+from parts import base, links, motors, transmission, encoders, hardware
 from parts.common import *
 
 class Parameters:
@@ -24,7 +24,8 @@ class Geometry:
         import ast
         p=obj.Parameters
         a=ast.literal_eval(obj.FactoryArguments)
-        if obj.Factory=='base': s=base.stand(p)
+        if obj.Factory=='hardware': s=hardware.shape(hardware.specifications(p)[a[0]])
+        elif obj.Factory=='base': s=base.stand(p)
         elif obj.Factory=='upper': s=links.upper(p)
         elif obj.Factory=='bracket': s=links.proximal_motor_bracket(p)
         elif obj.Factory=='forearm': s=links.forearm(p)
@@ -69,9 +70,15 @@ class Geometry:
             a=list(a)
             if obj.Name.startswith('Elbow'): a[3]=p.UpperLength.Value
             if obj.Name.startswith('Shoulder'): a[4]=p.ShoulderHeight.Value
-            s=cy(*a)
+            # Headed custom pivot pin, retained immediately inside the fixed
+            # support by a groove clip. The far end remains clear of the magnet.
+            r,y,h,x,z=a
+            front=-26 if obj.Name.startswith('Shoulder') else -12.5
+            end=29 if obj.Name.startswith('Shoulder') else 26.5
+            s=fuse([cy(2.5,front,end-front,x,z),cy(5,front-3,3,x,z)])
+            s=s.cut(ring(2.6,2.4,front+6.2,.7,x,z))
         elif obj.Factory=='coupling':
-            s=Part.makeCompound([ring(2.5,1.7,-6,5.5,10*math.cos(i*math.pi/2),10*math.sin(i*math.pi/2)) for i in range(4)])
+            s=Part.makeCompound([ring(2.5,1.7,-6.5,6.5,10*math.cos(i*math.pi/2),10*math.sin(i*math.pi/2)) for i in range(4)])
         elif obj.Factory=='boltset':
             y,h,x,z=a
             s=Part.makeCompound([cy(1.5,y,h,x+10*math.cos(i*math.pi/2),z+10*math.sin(i*math.pi/2)) for i in range(4)])
@@ -94,15 +101,31 @@ def circular_edge(obj,x,z,r):
             return 'Edge'+str(i)
     raise ValueError('No matching circular edge in '+obj.Name)
 
+def ensure_joint_view_providers(doc):
+    """Repair legacy joints created without Assembly's GUI providers."""
+    import JointObject
+    for name,provider in (
+        ('GroundedBase',JointObject.ViewProviderGroundedJoint),
+        ('ShoulderRevolute',JointObject.ViewProviderJoint),
+        ('ElbowRevolute',JointObject.ViewProviderJoint)):
+        obj=doc.getObject(name)
+        if obj and not isinstance(obj.ViewObject.Proxy,provider):
+            visible=obj.ViewObject.Visibility
+            provider(obj.ViewObject)
+            obj.ViewObject.Visibility=visible
+        if obj and not hasattr(obj.ViewObject.Proxy,'app_obj'):
+            obj.ViewObject.Proxy.attach(obj.ViewObject)
+
 def refresh_joint_references(doc):
+    ensure_joint_view_providers(doc)
     p=doc.Parameters
     for name,pa,pb,oa,ob,x,z in [
         ('ShoulderRevolute',doc.GroundAssembly,doc.UpperAssembly,doc.BaseStand,doc.UpperArm,0,p.ShoulderHeight.Value),
         ('ElbowRevolute',doc.UpperAssembly,doc.ForearmAssembly,doc.UpperArm,doc.Forearm,p.UpperLength.Value,0)]:
         j=doc.getObject(name)
         if not j: continue
-        ea=circular_edge(oa,x,z,p.PivotBore.Value/2)
-        eb=circular_edge(ob,0,0,p.PivotBore.Value/2)
+        ea=circular_edge(oa,x,z,4)
+        eb=circular_edge(ob,0,0,4)
         sa=oa.Name+'.'+ea; sb=ob.Name+'.'+eb
         j.Reference1=(pa,[sa,sa]); j.Reference2=(pb,[sb,sb])
         j.Detach1=True; j.Detach2=True

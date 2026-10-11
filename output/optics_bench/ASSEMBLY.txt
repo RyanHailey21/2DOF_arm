@@ -1,0 +1,78 @@
+RECEIVER OPTICS BENCH -- PROTOTYPE, 2026-10-10
+
+This is a separate bench fixture. It is not mounted on the arm and is not an
+approved arm payload. The optical configuration is model-screened, not measured.
+
+FILES
+ReceiverOpticsBench.FCStd: complete nominal assembly with hardware.
+ReceiverOpticsBench.step: placed assembly for exchange, not for slicing.
+stl/: nine print instances (five unique larger parts plus four equal spacers).
+verification.json: solid, interference, contact and watertight mesh checks.
+bom.json: modeled parts and purchase/reference classifications.
+Run ../../OpenOpticsBench.FCMacro from FreeCAD to reopen with the parameter proxy.
+Source: ../../optics_bench.py. Do not rebuild over an edited open document.
+
+PRINT
+Print exported STLs in their supplied orientations, separately from the PCB,
+lens and metal hardware. UpperShroud is intentionally inverted for printing.
+Start with the two shrouds and one spacer to test sliding and hardware fits.
+Nominal telescoping radial clearance: 0.3 mm. Printing compensation is not
+included. Lens pocket diameter: 50.5 mm; nominal lens diameter: 50 mm.
+Use an opaque material and test opacity with the actual IR emitter; visible
+black color alone does not establish opacity at 940 nm. Seal seam/light leaks
+with opaque removable tape during optical testing. Do not paint optical faces.
+
+HARDWARE
+4 x M3 threaded rods, cut length 70 mm (threads not drawn).
+16 x M3 hex nuts, nominal 5.5 mm across flats x 2.4 mm tall.
+16 x M3 washers, 7 mm OD x 3.2 mm ID x 0.8 mm thick.
+3 x M2 x 14 mm socket screws (under-head length).
+3 x M2 hex nuts, 4 mm across flats x 1.6 mm tall.
+6 x M2 washers, 5 mm OD x 2.2 mm ID x 0.4 mm thick.
+1 x soft, non-abrasive lens rim gasket: 49 mm ID / 50 mm OD; modeled as a
+compressed envelope between the curved glass rim and the retainer. Select
+compliance on the bench; do not replace this with a rigid printed washer.
+1 x receiver PCB with 98 x 76 mm M3 hole pattern (outline matches EasyEDA).
+1 x Edmund 48-795 lens candidate, 50 mm diameter, 12 mm center thickness.
+Lens, PCB and component shapes are nominal/reference models, not supplied parts.
+
+ASSEMBLY ORDER
+1. Install rods in the bench frame with nuts and washers underneath. Add four
+   8 mm printed spacers above the frame. Bottom-side PCB clearance is 8 mm.
+2. Place the PCB on the spacers, optical array facing upward. Place LowerShroud
+   over the array, with its four arms on the PCB mounting tabs. Clamp its lugs
+   with M3 washers and nuts. Tighten gently; do not bend the PCB.
+3. Put the four lower adjustment nuts and washers on the rods. Slide the upper
+   tube over the lower tube, with its three screw ears facing up. Add LensCarrier
+   on top of the tube, with carrier arms on the rod washers. Clamp the arms with
+   four upper washers and nuts, leaving adjustment possible.
+4. Seat the lens flat face downward on the carrier lip; curved face toward the
+   emitter. Fit the soft rim gasket and LensRetainer. The three M2 x 14 screws
+   pass through top washers, retainer, carrier and upper-tube ears into bottom
+   washers/nuts. The plastic hard stops support the retainer; avoid glass stress.
+5. Adjust all four lens-support nuts equally, then lock the upper nuts. Confirm
+   the carrier remains parallel to the PCB and the telescope slides freely.
+6. Connect the signal/power headers with cable slack. Their CAD shapes represent
+   clearance envelopes; the actual plug/strain relief must be checked.
+
+SETTING OPTICAL SPACING
+OpticalParameters.RearGap controls lens FLAT REAR to assumed active-detector
+plane, 18-30 mm. Default: 24 mm. DetectorHeightAbovePCB is provisionally 3.2 mm,
+adjustable 2.7-3.7 mm. It is not a measured die depth inside the BPW34 package.
+For the default values, carrier plate UNDERSIDE is 24.2 mm above PCB TOP.
+General setting: underside height = RearGap + DetectorHeightAbovePCB - 3 mm.
+Measure at all four arms. Active-plane uncertainty requires empirical tuning.
+
+BENCH VALIDATION
+Use the existing 2 kHz modulated emitter and regulated receiver supply. Start
+near 200 mm lens-to-emitter distance, centered; adjust emitted optical power so
+the receiver has useful unequal channel counts when the target moves. The model
+used 20% of earlier assumed flux, NOT a specified electrical current setting.
+Sweep laterally across center and pixel transitions, then repeat at several
+distances from 100 to 300 mm. Record 16 counts, position, gap, brightness and
+ambient condition. Check detector silence, all-channel saturation and steering
+sign. Tune spacing and brightness before using the arm. Near-center dead zones
+and real circuit tolerances remain unresolved until measured.
+No IR-pass filter is modeled or selected yet. A filter changes throughput and
+must be included in the bench calibration. Set a measured stopping rule before
+motion; brightness alone is not a reliable range measurement.

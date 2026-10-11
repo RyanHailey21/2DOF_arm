@@ -22,7 +22,7 @@ def sleeve(joint):
     # 4.3 mm pilot assumes a 4.6 mm OD x 3 mm insert and requires a fit coupon.
     tools=bolt_holes_y(20,4.3,flange_y-1,5)
     tools += [cy(3,flange_y-1,31.5+OUTBOARD-flange_y),dsection(4.15,3.15,30.5+OUTBOARD,7.5),
-        Part.makeCylinder(1.25,7,V(3,33.75+OUTBOARD,0),X)]
+        Part.makeCylinder(1.5,7,V(3,33.75+OUTBOARD,0),X)]
     return cut(s,tools)
 
 def insert(p):
@@ -31,8 +31,8 @@ def insert(p):
     if depth<=0 or depth>5: raise ValueError('Magnet thickness must be >0 and <=5 mm')
     if not 2<=p.EncoderMagnetDiameter.Value<=8: raise ValueError('Magnet diameter must be 2-8 mm')
     # Taper supports the cup when printing shank-down.
-    s=fuse([dsection(4,3,31+OUTBOARD,6.5),
-        Part.makeCone(4,6,1.5,V(0,37.5+OUTBOARD,0),Y),cy(6,39+OUTBOARD,depth)])
+    s=fuse([dsection(4,3,31+OUTBOARD,6),
+        Part.makeCone(4.5,6,2,V(0,37+OUTBOARD,0),Y),cy(6,39+OUTBOARD,depth)])
     return s.cut(cy((p.EncoderMagnetDiameter.Value+0.3)/2,39+OUTBOARD,depth+1))
 
 def mount(p,joint):
@@ -40,14 +40,17 @@ def mount(p,joint):
     plate=cut(box(-27,53+OUTBOARD,-18,54,3,36),[box(-15,52+OUTBOARD,-13,30,5,26)])
     plate=cut(plate,[slot_y(x,0,52+OUTBOARD,5) for x in (-20,20)])
     if joint=='shoulder':
-        root=box(-20,26.5,-29,33,3,14)
-        root=cut(root,[cy(1.7,25.5,5,x,-22) for x in (-8,8)])
+        # Raised bolt seats clear the moving carriage heads near horizontal.
+        # The left drop joins the existing cable-side arm without occupying
+        # the carriage's positive-X sweep.
+        root=fuse([box(-20,26.5,-23,33,3,14),box(-20,26.5,-29,8,3,20)])
+        root=cut(root,[cy(1.7,25.5,5,x,-16) for x in (-8,8)])
         additions=[root]
         # One wide left-side arm avoids the motor's sweep on the right side.
         additions.extend([box(-20,29.5,-29,8,26.5+OUTBOARD,4),box(-20,53+OUTBOARD,-29,8,3,15)])
     else:
-        root=cut(box(-35,24,-1,24,3,14),[cy(1.7,23,5,x,6) for x in (-30,-16)])
-        additions=[root,box(-33,27,-1,4,29+OUTBOARD,14),box(-33,53+OUTBOARD,10,8,3,6)]
+        root=cut(box(-35,24,-1,24,3,14),[cy(1.7,23,5,x,6) for x in (-26,-18)])
+        additions=[root,box(-35,27,-1,4,29+OUTBOARD,14),box(-33,53+OUTBOARD,10,8,3,6)]
     return fuse([plate]+additions)
 
 def positions(p,joint):

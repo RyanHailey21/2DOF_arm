@@ -1,0 +1,4052 @@
+{
+  "units": "mm",
+  "configuration": "Installed nominal geometry, not a supplier-qualified purchase list",
+  "pin_groove": {
+    "distance_from_under_head": 6.2,
+    "diameter": 4.8,
+    "width": 0.7
+  },
+  "hardware_groups": [
+    {
+      "description": "M3 washer 9 OD",
+      "dimensions": [
+        9,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderTray1FrontWasher",
+        "ShoulderTray1BackWasher",
+        "ShoulderTray2FrontWasher",
+        "ShoulderTray2BackWasher",
+        "ElbowTray1FrontWasher",
+        "ElbowTray1BackWasher",
+        "ElbowTray2FrontWasher",
+        "ElbowTray2BackWasher"
+      ]
+    },
+    {
+      "description": "M3 x 14 socket screw",
+      "dimensions": [
+        14
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderTray1Screw",
+        "ShoulderTray2Screw",
+        "ShoulderMount1Screw",
+        "ShoulderMount2Screw",
+        "ElbowTray1Screw",
+        "ElbowTray2Screw",
+        "ElbowMount1Screw",
+        "ElbowMount2Screw"
+      ]
+    },
+    {
+      "description": "M3 hex nut",
+      "dimensions": [],
+      "printable": false,
+      "quantity": 18,
+      "features": [
+        "ShoulderTray1Nut",
+        "ShoulderTray2Nut",
+        "ShoulderPCB1Nut",
+        "ShoulderPCB2Nut",
+        "ShoulderPCB3Nut",
+        "ShoulderPCB4Nut",
+        "ShoulderMount1Nut",
+        "ShoulderMount2Nut",
+        "ElbowTray1Nut",
+        "ElbowTray2Nut",
+        "ElbowPCB1Nut",
+        "ElbowPCB2Nut",
+        "ElbowPCB3Nut",
+        "ElbowPCB4Nut",
+        "ElbowMount1Nut",
+        "ElbowMount2Nut",
+        "MotorCarrier1Nut",
+        "MotorCarrier2Nut"
+      ]
+    },
+    {
+      "description": "Encoder tray spacer 2.0 mm",
+      "dimensions": [
+        9,
+        3.4,
+        2.0
+      ],
+      "printable": true,
+      "quantity": 4,
+      "features": [
+        "ShoulderTray1Spacer",
+        "ShoulderTray2Spacer",
+        "ElbowTray1Spacer",
+        "ElbowTray2Spacer"
+      ]
+    },
+    {
+      "description": "M3 washer 7 OD",
+      "dimensions": [
+        7,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 20,
+      "features": [
+        "ShoulderPCB1FrontWasher",
+        "ShoulderPCB1BackWasher",
+        "ShoulderPCB2FrontWasher",
+        "ShoulderPCB2BackWasher",
+        "ShoulderPCB3FrontWasher",
+        "ShoulderPCB3BackWasher",
+        "ShoulderPCB4FrontWasher",
+        "ShoulderPCB4BackWasher",
+        "ElbowPCB1FrontWasher",
+        "ElbowPCB1BackWasher",
+        "ElbowPCB2FrontWasher",
+        "ElbowPCB2BackWasher",
+        "ElbowPCB3FrontWasher",
+        "ElbowPCB3BackWasher",
+        "ElbowPCB4FrontWasher",
+        "ElbowPCB4BackWasher",
+        "MotorCarrier1FrontWasher",
+        "MotorCarrier1BackWasher",
+        "MotorCarrier2FrontWasher",
+        "MotorCarrier2BackWasher"
+      ]
+    },
+    {
+      "description": "M3 x 10 socket screw",
+      "dimensions": [
+        10
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderPCB1Screw",
+        "ShoulderPCB2Screw",
+        "ShoulderPCB3Screw",
+        "ShoulderPCB4Screw",
+        "ElbowPCB1Screw",
+        "ElbowPCB2Screw",
+        "ElbowPCB3Screw",
+        "ElbowPCB4Screw"
+      ]
+    },
+    {
+      "description": "M3 washer 6 OD",
+      "dimensions": [
+        6,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderMount1FrontWasher",
+        "ShoulderMount1BackWasher",
+        "ShoulderMount2FrontWasher",
+        "ShoulderMount2BackWasher",
+        "ElbowMount1FrontWasher",
+        "ElbowMount1BackWasher",
+        "ElbowMount2FrontWasher",
+        "ElbowMount2BackWasher"
+      ]
+    },
+    {
+      "description": "M3 0.5 mm bracket shim",
+      "dimensions": [
+        6,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ShoulderMount1Shim",
+        "ShoulderMount2Shim",
+        "ElbowMount1Shim",
+        "ElbowMount2Shim"
+      ]
+    },
+    {
+      "description": "Custom bushing 8 OD / 5.1 ID x 6",
+      "dimensions": [
+        8,
+        5.1,
+        6
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderFixedBushing",
+        "ElbowFixedBushing"
+      ]
+    },
+    {
+      "description": "Custom hub bushing 8 OD / 5.1 ID",
+      "dimensions": [
+        8,
+        5.1,
+        12
+      ],
+      "printable": false,
+      "quantity": 1,
+      "features": [
+        "ShoulderHubBushing"
+      ]
+    },
+    {
+      "description": "Custom journal bushing 14 OD / 12.1 ID x 6",
+      "dimensions": [
+        14,
+        12.1,
+        6
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderJournalBushing",
+        "ElbowJournalBushing"
+      ]
+    },
+    {
+      "description": "5 mm DIN 471 retaining clip, 0.6 mm; clearance envelope",
+      "dimensions": [],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderPinClip",
+        "ElbowPinClip"
+      ]
+    },
+    {
+      "description": "M3 x 25 recessed socket screw",
+      "dimensions": [
+        25
+      ],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ShoulderCouplingScrew1",
+        "ShoulderCouplingScrew2",
+        "ShoulderCouplingScrew3",
+        "ShoulderCouplingScrew4"
+      ]
+    },
+    {
+      "description": "M3 small OD head washer",
+      "dimensions": [
+        6,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderCouplingHeadWasher1",
+        "ShoulderCouplingHeadWasher2",
+        "ShoulderCouplingHeadWasher3",
+        "ShoulderCouplingHeadWasher4",
+        "ElbowCouplingHeadWasher1",
+        "ElbowCouplingHeadWasher2",
+        "ElbowCouplingHeadWasher3",
+        "ElbowCouplingHeadWasher4"
+      ]
+    },
+    {
+      "description": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "dimensions": [
+        4.3,
+        3,
+        3
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderCouplingInsert1",
+        "ShoulderCouplingInsert2",
+        "ShoulderCouplingInsert3",
+        "ShoulderCouplingInsert4",
+        "ElbowCouplingInsert1",
+        "ElbowCouplingInsert2",
+        "ElbowCouplingInsert3",
+        "ElbowCouplingInsert4"
+      ]
+    },
+    {
+      "description": "M3 pulley/flange shim",
+      "dimensions": [
+        6,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderPulleyFlangeShim1",
+        "ShoulderPulleyFlangeShim2",
+        "ShoulderPulleyFlangeShim3",
+        "ShoulderPulleyFlangeShim4",
+        "ElbowPulleyFlangeShim1",
+        "ElbowPulleyFlangeShim2",
+        "ElbowPulleyFlangeShim3",
+        "ElbowPulleyFlangeShim4"
+      ]
+    },
+    {
+      "description": "M3 x 6 magnet-insert grub screw",
+      "dimensions": [
+        6
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderMagnetGrub",
+        "ElbowMagnetGrub"
+      ]
+    },
+    {
+      "description": "Magnet adhesive bond line",
+      "dimensions": [
+        6.3,
+        6.0,
+        2.5
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderMagnetBond",
+        "ElbowMagnetBond"
+      ]
+    },
+    {
+      "description": "Custom hub bushing 8 OD / 5.1 ID",
+      "dimensions": [
+        8,
+        5.1,
+        8
+      ],
+      "printable": false,
+      "quantity": 1,
+      "features": [
+        "ElbowHubBushing"
+      ]
+    },
+    {
+      "description": "Journal thrust shim 0.4 mm",
+      "dimensions": [
+        18,
+        12.2,
+        0.4
+      ],
+      "printable": false,
+      "quantity": 1,
+      "features": [
+        "ElbowJournalThrust"
+      ]
+    },
+    {
+      "description": "M3 x 18 recessed socket screw",
+      "dimensions": [
+        18
+      ],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ElbowCouplingScrew1",
+        "ElbowCouplingScrew2",
+        "ElbowCouplingScrew3",
+        "ElbowCouplingScrew4"
+      ]
+    },
+    {
+      "description": "Pulley/hub spacer 1.5 mm",
+      "dimensions": [
+        6,
+        3.4,
+        1.5
+      ],
+      "printable": true,
+      "quantity": 4,
+      "features": [
+        "ElbowPulleyHubSpacer1",
+        "ElbowPulleyHubSpacer2",
+        "ElbowPulleyHubSpacer3",
+        "ElbowPulleyHubSpacer4"
+      ]
+    },
+    {
+      "description": "M3 x 20 motor clamp screw",
+      "dimensions": [
+        20
+      ],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ShoulderClamp1Screw",
+        "ShoulderClamp2Screw",
+        "ElbowClamp1Screw",
+        "ElbowClamp2Screw"
+      ]
+    },
+    {
+      "description": "M3 clamp washer",
+      "dimensions": [
+        7,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ShoulderClamp1Washer",
+        "ShoulderClamp2Washer",
+        "ElbowClamp1Washer",
+        "ElbowClamp2Washer"
+      ]
+    },
+    {
+      "description": "M3 captive clamp nut",
+      "dimensions": [],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ShoulderClamp1Nut",
+        "ShoulderClamp2Nut",
+        "ElbowClamp1Nut",
+        "ElbowClamp2Nut"
+      ]
+    },
+    {
+      "description": "M3 x 14 carriage screw",
+      "dimensions": [
+        14
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderCarriage1Screw",
+        "ShoulderCarriage2Screw"
+      ]
+    },
+    {
+      "description": "M3 carriage washer",
+      "dimensions": [
+        7,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 8,
+      "features": [
+        "ShoulderCarriage1TopWasher",
+        "ShoulderCarriage1BottomWasher",
+        "ShoulderCarriage2TopWasher",
+        "ShoulderCarriage2BottomWasher",
+        "ElbowCarriage1TopWasher",
+        "ElbowCarriage1BottomWasher",
+        "ElbowCarriage2TopWasher",
+        "ElbowCarriage2BottomWasher"
+      ]
+    },
+    {
+      "description": "M3 carriage nut",
+      "dimensions": [],
+      "printable": false,
+      "quantity": 4,
+      "features": [
+        "ShoulderCarriage1Nut",
+        "ShoulderCarriage2Nut",
+        "ElbowCarriage1Nut",
+        "ElbowCarriage2Nut"
+      ]
+    },
+    {
+      "description": "Motor carriage spacer 1 mm",
+      "dimensions": [
+        7,
+        3.4,
+        1
+      ],
+      "printable": true,
+      "quantity": 4,
+      "features": [
+        "ShoulderCarriage1Spacer",
+        "ShoulderCarriage2Spacer",
+        "ElbowCarriage1Spacer",
+        "ElbowCarriage2Spacer"
+      ]
+    },
+    {
+      "description": "M3 x 4 pinion grub screw",
+      "dimensions": [
+        4
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ShoulderPinionGrub",
+        "ElbowPinionGrub"
+      ]
+    },
+    {
+      "description": "M3 x 12 carriage screw",
+      "dimensions": [
+        12
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "ElbowCarriage1Screw",
+        "ElbowCarriage2Screw"
+      ]
+    },
+    {
+      "description": "M3 x 20 socket screw",
+      "dimensions": [
+        20
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "MotorCarrier1Screw",
+        "MotorCarrier2Screw"
+      ]
+    },
+    {
+      "description": "M3 carrier docking shim",
+      "dimensions": [
+        7,
+        3.2,
+        0.5
+      ],
+      "printable": false,
+      "quantity": 2,
+      "features": [
+        "MotorCarrier1Shim",
+        "MotorCarrier2Shim"
+      ]
+    }
+  ],
+  "other_required_items": [
+    {
+      "description": "Custom shoulder pivot pin",
+      "quantity": 1,
+      "feature": "ShoulderAxle",
+      "shaft_diameter_mm": 5,
+      "under_head_length_mm": 55,
+      "head_diameter_mm": 10,
+      "head_height_mm": 3
+    },
+    {
+      "description": "Custom elbow pivot pin",
+      "quantity": 1,
+      "feature": "ElbowAxle",
+      "shaft_diameter_mm": 5,
+      "under_head_length_mm": 39,
+      "head_diameter_mm": 10,
+      "head_height_mm": 3
+    },
+    {
+      "description": "Pivot thrust washers",
+      "quantity": 2,
+      "OD_ID_thickness_mm": [
+        10,
+        5.5,
+        0.5
+      ]
+    },
+    {
+      "description": "Shoulder journal thrust spacer",
+      "quantity": 1,
+      "OD_ID_length_mm": [
+        18,
+        12.2,
+        7.4
+      ]
+    },
+    {
+      "description": "GA12-N20 motor, actual gear ratio to be selected",
+      "quantity": 2
+    },
+    {
+      "description": "AS5600 PCB, provisional 23 mm square / 17 mm mounting pitch",
+      "quantity": 2
+    },
+    {
+      "description": "Diametrically magnetized magnet, provisional 6 diameter x 2.5 mm",
+      "quantity": 2
+    },
+    {
+      "description": "GT2 closed belt 160 mm pitch length x 6 mm width",
+      "quantity": 1
+    },
+    {
+      "description": "GT2 closed belt 228 mm pitch length x 6 mm width",
+      "quantity": 1
+    }
+  ],
+  "installed_features": [
+    {
+      "name": "ShoulderTray1FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -20.0,
+        55.5,
+        65.0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray1Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -20.0,
+        55.5,
+        65.0
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray1BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -20.0,
+        64.0,
+        65.0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray1Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -20.0,
+        64.5,
+        65.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray1Spacer",
+      "group": "GroundAssembly",
+      "kind": "spacer",
+      "pos": [
+        -20.0,
+        59.0,
+        65.0
+      ],
+      "size": [
+        9,
+        3.4,
+        2.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Encoder tray spacer 2.0 mm",
+      "printable": true
+    },
+    {
+      "name": "ShoulderTray2FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        20.0,
+        55.5,
+        65.0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray2Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        20.0,
+        55.5,
+        65.0
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray2BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        20.0,
+        64.0,
+        65.0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray2Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        20.0,
+        64.5,
+        65.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderTray2Spacer",
+      "group": "GroundAssembly",
+      "kind": "spacer",
+      "pos": [
+        20.0,
+        59.0,
+        65.0
+      ],
+      "size": [
+        9,
+        3.4,
+        2.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Encoder tray spacer 2.0 mm",
+      "printable": true
+    },
+    {
+      "name": "ShoulderPCB1FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8.5,
+        52.5,
+        56.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB1Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -8.5,
+        52.5,
+        56.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB1BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8.5,
+        59.0,
+        56.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB1Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -8.5,
+        59.5,
+        56.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB2FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8.5,
+        52.5,
+        73.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB2Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -8.5,
+        52.5,
+        73.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB2BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8.5,
+        59.0,
+        73.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB2Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -8.5,
+        59.5,
+        73.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB3FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8.5,
+        52.5,
+        56.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB3Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        8.5,
+        52.5,
+        56.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB3BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8.5,
+        59.0,
+        56.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB3Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        8.5,
+        59.5,
+        56.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB4FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8.5,
+        52.5,
+        73.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB4Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        8.5,
+        52.5,
+        73.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB4BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8.5,
+        59.0,
+        73.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPCB4Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        8.5,
+        59.5,
+        73.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount1FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8,
+        19.5,
+        49.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount1Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -8,
+        19.5,
+        49.0
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount1BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8,
+        29.5,
+        49.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount1Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -8,
+        30.0,
+        49.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount1Shim",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -8,
+        26.0,
+        49.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 0.5 mm bracket shim",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount2FrontWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8,
+        19.5,
+        49.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount2Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        8,
+        19.5,
+        49.0
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount2BackWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8,
+        29.5,
+        49.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount2Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        8,
+        30.0,
+        49.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMount2Shim",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        8,
+        26.0,
+        49.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 0.5 mm bracket shim",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray1FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        80.0,
+        55.5,
+        0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray1Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        80.0,
+        55.5,
+        0
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray1BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        80.0,
+        64.0,
+        0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray1Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        80.0,
+        64.5,
+        0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray1Spacer",
+      "group": "UpperAssembly",
+      "kind": "spacer",
+      "pos": [
+        80.0,
+        59.0,
+        0
+      ],
+      "size": [
+        9,
+        3.4,
+        2.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Encoder tray spacer 2.0 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowTray2FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        120.0,
+        55.5,
+        0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray2Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        120.0,
+        55.5,
+        0
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray2BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        120.0,
+        64.0,
+        0
+      ],
+      "size": [
+        9,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 9 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray2Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        120.0,
+        64.5,
+        0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowTray2Spacer",
+      "group": "UpperAssembly",
+      "kind": "spacer",
+      "pos": [
+        120.0,
+        59.0,
+        0
+      ],
+      "size": [
+        9,
+        3.4,
+        2.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Encoder tray spacer 2.0 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowPCB1FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        91.5,
+        52.5,
+        -8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB1Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        91.5,
+        52.5,
+        -8.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB1BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        91.5,
+        59.0,
+        -8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB1Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        91.5,
+        59.5,
+        -8.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB2FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        91.5,
+        52.5,
+        8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB2Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        91.5,
+        52.5,
+        8.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB2BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        91.5,
+        59.0,
+        8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB2Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        91.5,
+        59.5,
+        8.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB3FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        108.5,
+        52.5,
+        -8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB3Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        108.5,
+        52.5,
+        -8.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB3BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        108.5,
+        59.0,
+        -8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB3Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        108.5,
+        59.5,
+        -8.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB4FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        108.5,
+        52.5,
+        8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB4Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        108.5,
+        52.5,
+        8.5
+      ],
+      "size": [
+        10
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 10 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB4BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        108.5,
+        59.0,
+        8.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowPCB4Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        108.5,
+        59.5,
+        8.5
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount1FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        74.0,
+        17.0,
+        6
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount1Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        74.0,
+        17.0,
+        6
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount1BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        74.0,
+        27,
+        6
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount1Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        74.0,
+        27.5,
+        6
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount1Shim",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        74.0,
+        23.5,
+        6
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 0.5 mm bracket shim",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount2FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        82.0,
+        17.0,
+        6
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount2Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        82.0,
+        17.0,
+        6
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 14 socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount2BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        82.0,
+        27,
+        6
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 6 OD",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount2Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        82.0,
+        27.5,
+        6
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowMount2Shim",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        82.0,
+        23.5,
+        6
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 0.5 mm bracket shim",
+      "printable": false
+    },
+    {
+      "name": "ShoulderFixedBushing",
+      "group": "GroundAssembly",
+      "kind": "bushing",
+      "pos": [
+        0,
+        -26,
+        65.0
+      ],
+      "size": [
+        8,
+        5.1,
+        6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Custom bushing 8 OD / 5.1 ID x 6",
+      "printable": false
+    },
+    {
+      "name": "ShoulderHubBushing",
+      "group": "UpperAssembly",
+      "kind": "bushing",
+      "pos": [
+        0,
+        -18.5,
+        0
+      ],
+      "size": [
+        8,
+        5.1,
+        12
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Custom hub bushing 8 OD / 5.1 ID",
+      "printable": false
+    },
+    {
+      "name": "ShoulderJournalBushing",
+      "group": "GroundAssembly",
+      "kind": "bushing",
+      "pos": [
+        0,
+        20,
+        65.0
+      ],
+      "size": [
+        14,
+        12.1,
+        6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Custom journal bushing 14 OD / 12.1 ID x 6",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPinClip",
+      "group": "GroundAssembly",
+      "kind": "clip",
+      "pos": [
+        0,
+        -19.75,
+        65.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "5 mm DIN 471 retaining clip, 0.6 mm; clearance envelope",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingScrew1",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        10.0,
+        -12.5,
+        0.0
+      ],
+      "size": [
+        25
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 25 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingHeadWasher1",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        10.0,
+        -12.5,
+        0.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingInsert1",
+      "group": "UpperAssembly",
+      "kind": "insert",
+      "pos": [
+        10.0,
+        9.5,
+        0.0
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPulleyFlangeShim1",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        10.0,
+        9.0,
+        0.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingScrew2",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        6.123233995736766e-16,
+        -12.5,
+        10.0
+      ],
+      "size": [
+        25
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 25 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingHeadWasher2",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        6.123233995736766e-16,
+        -12.5,
+        10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingInsert2",
+      "group": "UpperAssembly",
+      "kind": "insert",
+      "pos": [
+        6.123233995736766e-16,
+        9.5,
+        10.0
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPulleyFlangeShim2",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        6.123233995736766e-16,
+        9.0,
+        10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingScrew3",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        -10.0,
+        -12.5,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        25
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 25 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingHeadWasher3",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        -10.0,
+        -12.5,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingInsert3",
+      "group": "UpperAssembly",
+      "kind": "insert",
+      "pos": [
+        -10.0,
+        9.5,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPulleyFlangeShim3",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        -10.0,
+        9.0,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingScrew4",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        -1.8369701987210296e-15,
+        -12.5,
+        -10.0
+      ],
+      "size": [
+        25
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 25 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingHeadWasher4",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        -1.8369701987210296e-15,
+        -12.5,
+        -10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCouplingInsert4",
+      "group": "UpperAssembly",
+      "kind": "insert",
+      "pos": [
+        -1.8369701987210296e-15,
+        9.5,
+        -10.0
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ShoulderPulleyFlangeShim4",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        -1.8369701987210296e-15,
+        9.0,
+        -10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMagnetGrub",
+      "group": "UpperAssembly",
+      "kind": "grub",
+      "pos": [
+        3,
+        41.75,
+        0
+      ],
+      "size": [
+        6
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "label": "M3 x 6 magnet-insert grub screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderMagnetBond",
+      "group": "UpperAssembly",
+      "kind": "adhesive",
+      "pos": [
+        0,
+        47.0,
+        0
+      ],
+      "size": [
+        6.3,
+        6.0,
+        2.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Magnet adhesive bond line",
+      "printable": false
+    },
+    {
+      "name": "ElbowFixedBushing",
+      "group": "UpperAssembly",
+      "kind": "bushing",
+      "pos": [
+        100.0,
+        -12.5,
+        0
+      ],
+      "size": [
+        8,
+        5.1,
+        6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Custom bushing 8 OD / 5.1 ID x 6",
+      "printable": false
+    },
+    {
+      "name": "ElbowHubBushing",
+      "group": "ForearmAssembly",
+      "kind": "bushing",
+      "pos": [
+        0,
+        -5,
+        0
+      ],
+      "size": [
+        8,
+        5.1,
+        8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Custom hub bushing 8 OD / 5.1 ID",
+      "printable": false
+    },
+    {
+      "name": "ElbowJournalBushing",
+      "group": "UpperAssembly",
+      "kind": "bushing",
+      "pos": [
+        100.0,
+        17.5,
+        0
+      ],
+      "size": [
+        14,
+        12.1,
+        6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Custom journal bushing 14 OD / 12.1 ID x 6",
+      "printable": false
+    },
+    {
+      "name": "ElbowPinClip",
+      "group": "UpperAssembly",
+      "kind": "clip",
+      "pos": [
+        100.0,
+        -6.25,
+        0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "5 mm DIN 471 retaining clip, 0.6 mm; clearance envelope",
+      "printable": false
+    },
+    {
+      "name": "ElbowJournalThrust",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        100.0,
+        17.1,
+        0
+      ],
+      "size": [
+        18,
+        12.2,
+        0.4
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Journal thrust shim 0.4 mm",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingScrew1",
+      "group": "ForearmAssembly",
+      "kind": "screw",
+      "pos": [
+        10.0,
+        -1.0,
+        0.0
+      ],
+      "size": [
+        18
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 18 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingHeadWasher1",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        10.0,
+        -1.0,
+        0.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingInsert1",
+      "group": "ForearmAssembly",
+      "kind": "insert",
+      "pos": [
+        10.0,
+        14,
+        0.0
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyFlangeShim1",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        10.0,
+        13.5,
+        0.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyHubSpacer1",
+      "group": "ForearmAssembly",
+      "kind": "spacer",
+      "pos": [
+        10.0,
+        3,
+        0.0
+      ],
+      "size": [
+        6,
+        3.4,
+        1.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Pulley/hub spacer 1.5 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowCouplingScrew2",
+      "group": "ForearmAssembly",
+      "kind": "screw",
+      "pos": [
+        6.123233995736766e-16,
+        -1.0,
+        10.0
+      ],
+      "size": [
+        18
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 18 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingHeadWasher2",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        6.123233995736766e-16,
+        -1.0,
+        10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingInsert2",
+      "group": "ForearmAssembly",
+      "kind": "insert",
+      "pos": [
+        6.123233995736766e-16,
+        14,
+        10.0
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyFlangeShim2",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        6.123233995736766e-16,
+        13.5,
+        10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyHubSpacer2",
+      "group": "ForearmAssembly",
+      "kind": "spacer",
+      "pos": [
+        6.123233995736766e-16,
+        3,
+        10.0
+      ],
+      "size": [
+        6,
+        3.4,
+        1.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Pulley/hub spacer 1.5 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowCouplingScrew3",
+      "group": "ForearmAssembly",
+      "kind": "screw",
+      "pos": [
+        -10.0,
+        -1.0,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        18
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 18 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingHeadWasher3",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        -10.0,
+        -1.0,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingInsert3",
+      "group": "ForearmAssembly",
+      "kind": "insert",
+      "pos": [
+        -10.0,
+        14,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyFlangeShim3",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        -10.0,
+        13.5,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyHubSpacer3",
+      "group": "ForearmAssembly",
+      "kind": "spacer",
+      "pos": [
+        -10.0,
+        3,
+        1.2246467991473533e-15
+      ],
+      "size": [
+        6,
+        3.4,
+        1.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Pulley/hub spacer 1.5 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowCouplingScrew4",
+      "group": "ForearmAssembly",
+      "kind": "screw",
+      "pos": [
+        -1.8369701987210296e-15,
+        -1.0,
+        -10.0
+      ],
+      "size": [
+        18
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 18 recessed socket screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingHeadWasher4",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        -1.8369701987210296e-15,
+        -1.0,
+        -10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 small OD head washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCouplingInsert4",
+      "group": "ForearmAssembly",
+      "kind": "insert",
+      "pos": [
+        -1.8369701987210296e-15,
+        14,
+        -10.0
+      ],
+      "size": [
+        4.3,
+        3,
+        3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 heat-set insert, installed envelope 4.3 OD x 3",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyFlangeShim4",
+      "group": "ForearmAssembly",
+      "kind": "washer",
+      "pos": [
+        -1.8369701987210296e-15,
+        13.5,
+        -10.0
+      ],
+      "size": [
+        6,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 pulley/flange shim",
+      "printable": false
+    },
+    {
+      "name": "ElbowPulleyHubSpacer4",
+      "group": "ForearmAssembly",
+      "kind": "spacer",
+      "pos": [
+        -1.8369701987210296e-15,
+        3,
+        -10.0
+      ],
+      "size": [
+        6,
+        3.4,
+        1.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Pulley/hub spacer 1.5 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowMagnetGrub",
+      "group": "ForearmAssembly",
+      "kind": "grub",
+      "pos": [
+        3,
+        41.75,
+        0
+      ],
+      "size": [
+        6
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "label": "M3 x 6 magnet-insert grub screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowMagnetBond",
+      "group": "ForearmAssembly",
+      "kind": "adhesive",
+      "pos": [
+        0,
+        47.0,
+        0
+      ],
+      "size": [
+        6.3,
+        6.0,
+        2.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "Magnet adhesive bond line",
+      "printable": false
+    },
+    {
+      "name": "ShoulderClamp1Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -57.139224480370416,
+        23.7,
+        74.0
+      ],
+      "size": [
+        20
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 20 motor clamp screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderClamp1Washer",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -57.139224480370416,
+        23.7,
+        73.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 clamp washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderClamp1Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -57.139224480370416,
+        23.7,
+        55.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 captive clamp nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderClamp2Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -36.639224480370416,
+        23.7,
+        74.0
+      ],
+      "size": [
+        20
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 20 motor clamp screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderClamp2Washer",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -36.639224480370416,
+        23.7,
+        73.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 clamp washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderClamp2Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -36.639224480370416,
+        23.7,
+        55.0
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 captive clamp nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage1Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -58.889224480370416,
+        14,
+        58.5
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 14 carriage screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage1TopWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -58.889224480370416,
+        14,
+        58.0
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage1BottomWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -58.889224480370416,
+        14,
+        48.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage1Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -58.889224480370416,
+        14,
+        46.1
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage1Spacer",
+      "group": "GroundAssembly",
+      "kind": "spacer",
+      "pos": [
+        -58.889224480370416,
+        14,
+        54.0
+      ],
+      "size": [
+        7,
+        3.4,
+        1
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "Motor carriage spacer 1 mm",
+      "printable": true
+    },
+    {
+      "name": "ShoulderCarriage2Screw",
+      "group": "GroundAssembly",
+      "kind": "screw",
+      "pos": [
+        -34.889224480370416,
+        14,
+        58.5
+      ],
+      "size": [
+        14
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 14 carriage screw",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage2TopWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -34.889224480370416,
+        14,
+        58.0
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage2BottomWasher",
+      "group": "GroundAssembly",
+      "kind": "washer",
+      "pos": [
+        -34.889224480370416,
+        14,
+        48.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage2Nut",
+      "group": "GroundAssembly",
+      "kind": "nut",
+      "pos": [
+        -34.889224480370416,
+        14,
+        46.1
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage nut",
+      "printable": false
+    },
+    {
+      "name": "ShoulderCarriage2Spacer",
+      "group": "GroundAssembly",
+      "kind": "spacer",
+      "pos": [
+        -34.889224480370416,
+        14,
+        54.0
+      ],
+      "size": [
+        7,
+        3.4,
+        1
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "Motor carriage spacer 1 mm",
+      "printable": true
+    },
+    {
+      "name": "ShoulderPinionGrub",
+      "group": "GroundAssembly",
+      "kind": "grub",
+      "pos": [
+        -45.889224480370416,
+        10,
+        65.0
+      ],
+      "size": [
+        4
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "label": "M3 x 4 pinion grub screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowClamp1Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        11.41926945980613,
+        40.2,
+        -13
+      ],
+      "size": [
+        20
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 20 motor clamp screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowClamp1Washer",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        11.41926945980613,
+        40.2,
+        -13.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 clamp washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowClamp1Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        11.41926945980613,
+        40.2,
+        -32
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 captive clamp nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowClamp2Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        31.91926945980613,
+        40.2,
+        -13
+      ],
+      "size": [
+        20
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 20 motor clamp screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowClamp2Washer",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        31.91926945980613,
+        40.2,
+        -13.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 clamp washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowClamp2Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        31.91926945980613,
+        40.2,
+        -32
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 captive clamp nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage1Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        9.66926945980613,
+        30.5,
+        -28.5
+      ],
+      "size": [
+        12
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 12 carriage screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage1TopWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        9.66926945980613,
+        30.5,
+        -29
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage1BottomWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        9.66926945980613,
+        30.5,
+        -36.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage1Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        9.66926945980613,
+        30.5,
+        -38.9
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage1Spacer",
+      "group": "UpperAssembly",
+      "kind": "spacer",
+      "pos": [
+        9.66926945980613,
+        30.5,
+        -33
+      ],
+      "size": [
+        7,
+        3.4,
+        1
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "Motor carriage spacer 1 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowCarriage2Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        33.66926945980613,
+        30.5,
+        -28.5
+      ],
+      "size": [
+        12
+      ],
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "label": "M3 x 12 carriage screw",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage2TopWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        33.66926945980613,
+        30.5,
+        -29
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage2BottomWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        33.66926945980613,
+        30.5,
+        -36.5
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage washer",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage2Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        33.66926945980613,
+        30.5,
+        -38.9
+      ],
+      "size": [],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "M3 carriage nut",
+      "printable": false
+    },
+    {
+      "name": "ElbowCarriage2Spacer",
+      "group": "UpperAssembly",
+      "kind": "spacer",
+      "pos": [
+        33.66926945980613,
+        30.5,
+        -33
+      ],
+      "size": [
+        7,
+        3.4,
+        1
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "label": "Motor carriage spacer 1 mm",
+      "printable": true
+    },
+    {
+      "name": "ElbowPinionGrub",
+      "group": "UpperAssembly",
+      "kind": "grub",
+      "pos": [
+        22.66926945980613,
+        14.5,
+        -22
+      ],
+      "size": [
+        4
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "label": "M3 x 4 pinion grub screw",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier1FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        36.66926945980613,
+        -19.0,
+        -6
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier1Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        36.66926945980613,
+        -19.0,
+        -6
+      ],
+      "size": [
+        20
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 20 socket screw",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier1BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        36.66926945980613,
+        -3,
+        -6
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier1Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        36.66926945980613,
+        -2.5,
+        -6
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier1Shim",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        36.66926945980613,
+        -6.5,
+        -6
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 carrier docking shim",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier2FrontWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        36.66926945980613,
+        -19.0,
+        6
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier2Screw",
+      "group": "UpperAssembly",
+      "kind": "screw",
+      "pos": [
+        36.66926945980613,
+        -19.0,
+        6
+      ],
+      "size": [
+        20
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 x 20 socket screw",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier2BackWasher",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        36.66926945980613,
+        -3,
+        6
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 washer 7 OD",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier2Nut",
+      "group": "UpperAssembly",
+      "kind": "nut",
+      "pos": [
+        36.66926945980613,
+        -2.5,
+        6
+      ],
+      "size": [],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 hex nut",
+      "printable": false
+    },
+    {
+      "name": "MotorCarrier2Shim",
+      "group": "UpperAssembly",
+      "kind": "washer",
+      "pos": [
+        36.66926945980613,
+        -6.5,
+        6
+      ],
+      "size": [
+        7,
+        3.2,
+        0.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "label": "M3 carrier docking shim",
+      "printable": false
+    }
+  ],
+  "omitted_geometry": [
+    "thread helices",
+    "insert knurls",
+    "circlip spring detail",
+    "wiring"
+  ],
+  "external_interfaces": [
+    "base-to-table fasteners",
+    "tool attachment fasteners"
+  ],
+  "sources": [
+    "https://www.accu.co.uk/external-circlips/73265-HEC-5-A2",
+    "https://www.westfieldfasteners.co.uk/Datasheets/ScrewBolt_SHCap_M.pdf"
+  ]
+}

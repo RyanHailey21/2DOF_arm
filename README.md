@@ -4,6 +4,8 @@
 
 ![Current arm assembly](output/arm_preview.png)
 
+The current assembly includes encoder mounting spacers and fasteners, recessed pulley coupling screws, captive motor-clamp nuts, replaceable bushings, and retained pivot pins. See the installed assembly section in [CAD_NOTES.md](CAD_NOTES.md), the [hardware list](output/hardware_bom.json), and the [encoder detail](output/encoder_assembly_detail.png). The magnet-to-chip air gap is intentional. Custom pins/bushings and printer fits still require manufacturing validation.
+
 ## 1. Project Goal & Overview
 Design and model a fully 3D-printable, 2-Degree-of-Freedom (2-DOF) planar robotic arm (Shoulder + Elbow) driven by mini DC gearmotors and timing belts in **FreeCAD 1.1**.
 
@@ -48,7 +50,7 @@ Design and model a fully 3D-printable, 2-Degree-of-Freedom (2-DOF) planar roboti
 ## 4. Architectural Rules & Lessons Learned (Avoid Previous Mistakes)
 
 1. **Zero Interference Rule**:
-   * No static or dynamic boolean intersections allowed. Mating parts must have explicit tolerance gaps ($0.5\text{ mm} - 1.5\text{ mm}$).
+   * No unintended static or dynamic boolean intersections are allowed. Clamped interfaces must contact their washers/spacers; rotating interfaces require deliberate running clearance and endplay. Do not leave arbitrary gaps in a fastened stack. Threads and press-fit deformation are omitted from the installed nominal hardware envelopes.
    * Pulleys and belts MUST be coplanar: The center plane of the motor pinion teeth must match the driven pulley teeth ($0.00\text{ mm}$ offset).
    * Motor Pinion Hub Collars: The set-screw collar on a 16T pinion sits adjacent to the gearbox face. Leave a minimum $1.5\text{ mm} - 2.0\text{ mm}$ air gap between the collar and the motor gearbox face. Do not push the pinion into the motor body!
 2. **Double-Shear Joint Pulleys & Axial Stacks**:

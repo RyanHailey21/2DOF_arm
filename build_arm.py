@@ -82,11 +82,15 @@ def build():
     joints=assembly.newObject('Assembly::JointGroup','Joints')
     g=joints.newObject('App::FeaturePython','GroundedBase')
     JointObject.GroundedJoint(g,ground)
+    JointObject.ViewProviderGroundedJoint(g.ViewObject)
+    arm_model.ensure_joint_view_providers(doc)
     for name,pa,pb,oa,ob,x,z in [('ShoulderRevolute',ground,upper,b,u,0,65),('ElbowRevolute',upper,fore,u,f,100,0)]:
         j=joints.newObject('App::FeaturePython',name)
         JointObject.Joint(j,1)
-        ea=arm_model.circular_edge(oa,x,z,p.PivotBore.Value/2)
-        eb=arm_model.circular_edge(ob,0,0,p.PivotBore.Value/2)
+        JointObject.ViewProviderJoint(j.ViewObject)
+        arm_model.ensure_joint_view_providers(doc)
+        ea=arm_model.circular_edge(oa,x,z,4)
+        eb=arm_model.circular_edge(ob,0,0,4)
         suba=oa.Name+'.'+ea; subb=ob.Name+'.'+eb
         j.Reference1=(pa,[suba,suba]); j.Reference2=(pb,[subb,subb])
         j.Detach1=True; j.Detach2=True
@@ -94,6 +98,9 @@ def build():
         j.Placement2=App.Placement(V(0,0,0),App.Rotation(V(0,0,1),Y))
         j.Label=name.replace('Revolute',' | revolute about Y')
         j.ViewObject.Visibility=False
+    arm_model.hardware.ensure(doc)
+    objects=[o for o in doc.Objects if hasattr(o,'Factory')]
+    printable=[o for o in objects if o.Printable]
     doc.recompute()
     arm_model.pose(doc)
     for o in objects: o.ViewObject.Visibility=True

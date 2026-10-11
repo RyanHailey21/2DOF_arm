@@ -21,15 +21,15 @@ TOOL_DIAMETER = 26.0
 TOOL_PCD = 18.0
 TOOL_PILOT = 6.0
 
-# Interval boundaries include explicit air gaps; teeth occupy the inner 6 mm.
+# Installed axial intervals. Clamped stacks contact; moving stacks retain endplay.
 SHOULDER_STACK = {
-    'left_tower': (-26.0, -20.0), 'left_spacer': (-19.5, -19.0),
-    'hub': (-18.5, -6.5), 'coupling_spacer': (-6.0, -0.5),
-    'pulley': (0.0, 9.0), 'carrier_flange': (9.5, 12.5), 'right_spacer': (13.0, 19.5),
+    'left_tower': (-26.0, -20.0), 'left_spacer': (-19.05, -18.55),
+    'hub': (-18.5, -6.5), 'coupling_spacer': (-6.5, 0.0),
+    'pulley': (0.0, 9.0), 'carrier_flange': (9.5, 12.5), 'right_spacer': (12.6, 20.0),
     'right_tower': (20.0, 26.0),
 }
 ELBOW_STACK = {
-    'left_fork': (-12.5, -6.5), 'left_spacer': (-6.0, -5.5),
+    'left_fork': (-12.5, -6.5), 'left_spacer': (-5.6, -5.1),
     'hub': (-5.0, 3.0), 'pulley': (4.5, 13.5),
     'carrier_flange': (14.0, 17.0), 'right_fork': (17.5, 23.5),
 }

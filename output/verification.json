@@ -2,13 +2,12 @@
   "static": {
     "invalid_shapes": [],
     "intersections": [],
-    "solid_objects": 40,
+    "solid_objects": 203,
     "single_solid_parts_valid": true,
     "intentional_compounds": [
-      "ShoulderCouplers",
-      "ShoulderCouplingBolts",
-      "ElbowCouplingBolts"
-    ]
+      "ShoulderCouplers"
+    ],
+    "verification_method": "Full assembly checked, followed by all pairs involving changed components; unchanged pairs retained from passing baseline"
   },
   "motion": {
     "sampled_poses": 35,
@@ -29,7 +28,8 @@
       90
     ],
     "intersections": [],
-    "continuous_sweep_proven": false
+    "continuous_sweep_proven": false,
+    "verification_method": "Full 35-pose assembly sweep followed by complete changed-component retest"
   },
   "motor": {
     "drawing_gearbox_mm": [
@@ -52,7 +52,7 @@
     "boss_to_collar_gap_mm": 2
   },
   "stl": {
-    "count": 27,
+    "count": 36,
     "all_watertight": true,
     "all_on_bed": true
   },
@@ -75,7 +75,7 @@
     "default_gap_mm": 2,
     "board_clamps": false
   },
-  "design_revision": {
+  "historical_design_revision": {
     "date": "2026-10-10",
     "volumes_mm3": {
       "BaseStand": {
@@ -109,7 +109,7 @@
     "nominal_shoulder_slot_travel_each_direction_mm": 4,
     "load_capacity_verified": false
   },
-  "fillets": {
+  "historical_fillets": {
     "radii_mm": {
       "BaseStand": 2,
       "UpperArm": 2,
@@ -141,5 +141,765 @@
       }
     },
     "stress_improvement_quantified": false
+  },
+  "pinion_hardware_retest": {
+    "static": {
+      "invalid_shapes": [],
+      "intersections": [],
+      "solid_objects": 203,
+      "single_solid_parts_valid": true,
+      "intentional_compounds": [
+        "ShoulderCouplers"
+      ]
+    },
+    "motion": {
+      "sampled_poses": 35,
+      "shoulder_samples": [
+        0,
+        11.25,
+        22.5,
+        35,
+        45,
+        67.5,
+        90
+      ],
+      "elbow_samples": [
+        -90,
+        -45,
+        0,
+        45,
+        90
+      ],
+      "intersections": [],
+      "continuous_sweep_proven": false
+    },
+    "scope": [
+      "ElbowPinion",
+      "ElbowPinionGrub",
+      "ShoulderPinion",
+      "ShoulderPinionGrub"
+    ]
+  },
+  "dense_changed_component_motion": {
+    "sampled_poses": 75,
+    "shoulder_samples": [
+      0,
+      2.5,
+      5,
+      7.5,
+      10,
+      11.25,
+      12.5,
+      15,
+      17.5,
+      20,
+      22.5,
+      35,
+      45,
+      67.5,
+      90
+    ],
+    "elbow_samples": [
+      -90,
+      -45,
+      0,
+      45,
+      90
+    ],
+    "intersections": [],
+    "continuous_sweep_proven": false,
+    "scope": "Pairs involving the revised hubs, base, shoulder encoder bracket and its ten fastener/shim parts"
+  },
+  "assembly_contacts": {
+    "contacts": [
+      {
+        "a": "ShoulderFixedBushing",
+        "b": "BaseStand",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderJournalBushing",
+        "b": "BaseStand",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderHubBushing",
+        "b": "UpperArm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPinClip",
+        "b": "ShoulderAxle",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCap",
+        "b": "ShoulderMotorCan",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderSaddle",
+        "b": "ShoulderMotorCan",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderEncoderTray",
+        "b": "ShoulderTray1Spacer",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderTray1Spacer",
+        "b": "ShoulderEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderEncoderTray",
+        "b": "ShoulderTray1FrontWasher",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderTray1BackWasher",
+        "b": "ShoulderEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderMount1Shim",
+        "b": "BaseStand",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderMount1Shim",
+        "b": "ShoulderEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCarriage1Spacer",
+        "b": "ShoulderSaddle",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCarriage1Spacer",
+        "b": "BaseStand",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderEncoderTray",
+        "b": "ShoulderTray2Spacer",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderTray2Spacer",
+        "b": "ShoulderEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderEncoderTray",
+        "b": "ShoulderTray2FrontWasher",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderTray2BackWasher",
+        "b": "ShoulderEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderMount2Shim",
+        "b": "BaseStand",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderMount2Shim",
+        "b": "ShoulderEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCarriage2Spacer",
+        "b": "ShoulderSaddle",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCarriage2Spacer",
+        "b": "BaseStand",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderEncoderBoard",
+        "b": "ShoulderEncoderTray",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPCB1FrontWasher",
+        "b": "ShoulderEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingHeadWasher1",
+        "b": "ShoulderCouplingScrew1",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingInsert1",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim1",
+        "b": "ShoulderPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim1",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPCB2FrontWasher",
+        "b": "ShoulderEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingHeadWasher2",
+        "b": "ShoulderCouplingScrew2",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingInsert2",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim2",
+        "b": "ShoulderPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim2",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPCB3FrontWasher",
+        "b": "ShoulderEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingHeadWasher3",
+        "b": "ShoulderCouplingScrew3",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingInsert3",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim3",
+        "b": "ShoulderPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim3",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPCB4FrontWasher",
+        "b": "ShoulderEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingHeadWasher4",
+        "b": "ShoulderCouplingScrew4",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplingInsert4",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim4",
+        "b": "ShoulderPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderPulleyFlangeShim4",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderEncoderInsert",
+        "b": "ShoulderEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderMagnetBond",
+        "b": "ShoulderEncoderMagnet",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderMagnetBond",
+        "b": "ShoulderEncoderInsert",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowFixedBushing",
+        "b": "UpperArm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowJournalBushing",
+        "b": "UpperArm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowHubBushing",
+        "b": "Forearm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPinClip",
+        "b": "ElbowAxle",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCap",
+        "b": "ElbowMotorCan",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowSaddle",
+        "b": "ElbowMotorCan",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowEncoderTray",
+        "b": "ElbowTray1Spacer",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowTray1Spacer",
+        "b": "ElbowEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowEncoderTray",
+        "b": "ElbowTray1FrontWasher",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowTray1BackWasher",
+        "b": "ElbowEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowMount1Shim",
+        "b": "UpperArm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowMount1Shim",
+        "b": "ElbowEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCarriage1Spacer",
+        "b": "ElbowSaddle",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCarriage1Spacer",
+        "b": "ProximalMotorBracket",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowEncoderTray",
+        "b": "ElbowTray2Spacer",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowTray2Spacer",
+        "b": "ElbowEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowEncoderTray",
+        "b": "ElbowTray2FrontWasher",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowTray2BackWasher",
+        "b": "ElbowEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowMount2Shim",
+        "b": "UpperArm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowMount2Shim",
+        "b": "ElbowEncoderMount",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCarriage2Spacer",
+        "b": "ElbowSaddle",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCarriage2Spacer",
+        "b": "ProximalMotorBracket",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowEncoderBoard",
+        "b": "ElbowEncoderTray",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPCB1FrontWasher",
+        "b": "ElbowEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingHeadWasher1",
+        "b": "ElbowCouplingScrew1",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingInsert1",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim1",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim1",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer1",
+        "b": "Forearm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer1",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPCB2FrontWasher",
+        "b": "ElbowEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingHeadWasher2",
+        "b": "ElbowCouplingScrew2",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingInsert2",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim2",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim2",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer2",
+        "b": "Forearm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer2",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPCB3FrontWasher",
+        "b": "ElbowEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingHeadWasher3",
+        "b": "ElbowCouplingScrew3",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingInsert3",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim3",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim3",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer3",
+        "b": "Forearm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer3",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPCB4FrontWasher",
+        "b": "ElbowEncoderBoard",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingHeadWasher4",
+        "b": "ElbowCouplingScrew4",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowCouplingInsert4",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim4",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyFlangeShim4",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer4",
+        "b": "Forearm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowPulleyHubSpacer4",
+        "b": "ElbowPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowEncoderInsert",
+        "b": "ElbowEncoderSleeve",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowMagnetBond",
+        "b": "ElbowEncoderMagnet",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ElbowMagnetBond",
+        "b": "ElbowEncoderInsert",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplers",
+        "b": "UpperArm",
+        "distance_mm": 0.0,
+        "contact": true
+      },
+      {
+        "a": "ShoulderCouplers",
+        "b": "ShoulderPulley",
+        "distance_mm": 0.0,
+        "contact": true
+      }
+    ],
+    "all_required_contacts_present": true,
+    "native_revolute_references_populated": {
+      "ShoulderRevolute": true,
+      "ElbowRevolute": true
+    },
+    "rigid_groups": [
+      "GroundAssembly",
+      "UpperAssembly",
+      "ForearmAssembly"
+    ],
+    "magnetic_air_gaps_mm": {
+      "Shoulder": 2.0,
+      "Elbow": 2.0
+    }
+  },
+  "assembly_revision": {
+    "date": "2026-10-10",
+    "hardware_feature_count": 165,
+    "bushings": 6,
+    "pivot_pin_retaining_clips": 2,
+    "encoder_tray_spacer_thickness_mm": 2,
+    "installed_clamp_vertical_gap_to_motor_mm": 0,
+    "clamp_split_gap_mm": 0.5,
+    "link_hub_outer_diameter_mm": 31,
+    "load_capacity_verified": false,
+    "geometric_sensor_gaps_mm": {
+      "Shoulder": 2.0,
+      "Elbow": 2.0
+    },
+    "printable_volumes_mm3": {
+      "BaseStand": 104927.37235436581,
+      "UpperArm": 35205.16922664072,
+      "Forearm": 12436.489740172303,
+      "ProximalMotorBracket": 7440.871890966861,
+      "ShoulderSaddle": 3160.650917997352,
+      "ShoulderCap": 1840.732755698008,
+      "ShoulderPinion": 740.7653613530513,
+      "ElbowSaddle": 3160.6509179973536,
+      "ElbowCap": 1840.7327556980078,
+      "ElbowPinion": 740.7653613532294,
+      "ShoulderPulley": 5845.066066081528,
+      "ElbowPulley": 5845.066066081528,
+      "ShoulderCouplers": 274.4495342176044,
+      "ShoulderEncoderMount": 6098.649584972814,
+      "ShoulderEncoderTray": 2877.648861634389,
+      "ShoulderEncoderSleeve": 5213.149378052212,
+      "ShoulderEncoderInsert": 659.0045288878982,
+      "ElbowEncoderMount": 6471.042009194837,
+      "ElbowEncoderTray": 2877.6488616343886,
+      "ElbowEncoderSleeve": 4831.445909949263,
+      "ElbowEncoderInsert": 659.0045288878982,
+      "ShoulderTray1Spacer": 109.96977889387195,
+      "ShoulderTray2Spacer": 109.96977889387198,
+      "ElbowTray1Spacer": 109.96977889387207,
+      "ElbowTray2Spacer": 109.9697788938719,
+      "ElbowPulleyHubSpacer1": 29.030879668438217,
+      "ElbowPulleyHubSpacer2": 29.03087966843821,
+      "ElbowPulleyHubSpacer3": 29.03087966843821,
+      "ElbowPulleyHubSpacer4": 29.030879668438217,
+      "ShoulderCarriage1Spacer": 29.647633029096596,
+      "ShoulderCarriage2Spacer": 29.647633029096653,
+      "ElbowCarriage1Spacer": 29.647633029096635,
+      "ElbowCarriage2Spacer": 29.647633029096617
+    }
+  },
+  "step_roundtrip": {
+    "assembly_bounds_max_error_mm": 3.5555558497435413e-11,
+    "valid": true,
+    "solids": 206,
+    "placements_baked": true,
+    "matched_solids": 206,
+    "centroid_tolerance_mm": 0.02,
+    "relative_volume_tolerance": 0.001,
+    "max_centroid_error_mm": 0.011553810172317993,
+    "max_relative_volume_error": 0.0007633904056153836,
+    "worst_centroid_component_boundary_vertex_error_mm": 0.0
   }
 }
